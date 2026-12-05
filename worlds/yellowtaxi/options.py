@@ -923,6 +923,7 @@ class TaxiSkin(Choice):
 
     option_pink_flames = 70
     option_pink_flames_corrupted = 71
+    option_pink_flames_alternate = 72
 
     option_police_car = 80
     option_police_car_corrupted = 81
