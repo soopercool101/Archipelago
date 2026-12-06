@@ -758,12 +758,12 @@ class QuickPickups(Toggle):
     """
     display_name = "Quick Pickups"
 
-class CollectedGearsGiveTime(DefaultOnToggle):
+class CollectedGearsAddTime(DefaultOnToggle):
     """
     When picking up an uncollected gear, 5 seconds are added to the game timer.
     When this option is enabled, this will also apply to previously-collected gears.
     """
-    display_name = "Collected Gears Give Time"
+    display_name = "Collected Gears Add Time"
 
 class TrapFillPercent(Range):
     """
@@ -1314,7 +1314,7 @@ class YellowTaxiOptions(PerGameCommonOptions):
     easy_alien_mosk: EasyAlienMosk
     morios_mind_laser_behavior: MoriosMindLaserBehavior
     quick_pickups: QuickPickups
-    collected_gears_give_time: CollectedGearsGiveTime
+    collected_gears_add_time: CollectedGearsAddTime
     start_inventory_from_pool: StartInventoryPool
     trap_fill_percent: TrapFillPercent
     trap_distribution: TrapDistribution
@@ -1420,7 +1420,7 @@ option_groups = [
         "Quality of Life Options",
         [
             QuickPickups,
-            CollectedGearsGiveTime,
+            CollectedGearsAddTime,
             ShopHints,
             PurchaseRebatePercent,
             EasyAlienMosk,

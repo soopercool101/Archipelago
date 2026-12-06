@@ -605,7 +605,7 @@ class YellowTaxiWorld(World):
             "easy_alien_mosk",
             "morios_mind_laser_behavior",
             "quick_pickups",
-            "collected_gears_give_time",
+            "collected_gears_add_time",
             "shop_hints",
             "taxi_skin",
             "glitched_taxi_skin_color",
