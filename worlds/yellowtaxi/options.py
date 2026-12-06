@@ -756,8 +756,14 @@ class QuickPickups(Toggle):
     """
     When enabled, all collectables will use the quick pickup animation, rather than freezing the player in place.
     """
-
     display_name = "Quick Pickups"
+
+class CollectedGearsGiveTime(DefaultOnToggle):
+    """
+    When picking up an uncollected gear, 5 seconds are added to the game timer.
+    When this option is enabled, this will also apply to previously-collected gears.
+    """
+    display_name = "Collected Gears Give Time"
 
 class TrapFillPercent(Range):
     """
@@ -1024,23 +1030,28 @@ class GearType(Choice):
     Change the appearance of uncollected gears.
     Default will use either Standard or Time Attack depending on if the level is a Time Attack level.
     Inverse will use the opposite (either standard or time attack) as it would in vanilla
+    Random Per Gear will make each gear determine its type on load (this is not consistent between loading screens)
     """
     display_name = "Gear Type"
     option_default = 0
     option_inverse = 1
     option_standard = 2
     option_time_attack = 3
+    option_random_per_gear = 4
 
 class StandardGearColor(TextChoice):
     """
     Sets the color used for uncollected standard gears.
     Default will use either the standard or colorblind material depending on in-game settings.
     Can also be set to a hex color code (e.g. '#E91E63') for a custom color.
+
+    Random Per Gear will make each gear determine its color on load (this is not consistent between loading screens).
     """
     display_name = "Gear Color"
     option_default = "default"
     option_vanilla_green = "vanilla_green"
     option_vanilla_colorblind_blue = "vanilla_colorblind_blue"
+    option_random_per_gear = "random_per_gear"
     option_red = "red"
     option_cyan = "cyan"
     option_blue = "blue"
@@ -1072,8 +1083,12 @@ class StandardGearColor(TextChoice):
         # https://docs.unity3d.com/2020.3/Documentation/ScriptReference/ColorUtility.TryParseHtmlString.html
         if text.lower() in ["red", "cyan", "blue", "darkblue", "lightblue", "purple", "yellow", "lime", "fuchsia",
                             "white", "silver", "grey", "black", "orange", "brown", "maroon", "green", "olive", "navy",
-                            "teal", "aqua", "magenta", "default", "vanilla_green", "vanilla_colorblind_blue"]:
+                            "teal", "aqua", "magenta", "default", "vanilla_green", "vanilla_colorblind_blue",
+                            "random_per_gear"]:
             return cls(text.lower())
+        # Allow aliasing "random per gear" to the version with underscores
+        if text.lower() == "random per gear":
+            return "random_per_gear"
         # Interpret "random" as a completely random hex code
         if text.lower() == "random":
             return cls(f"#{random.randbytes(3).hex().upper()}")
@@ -1091,9 +1106,12 @@ class TimeAttackGearColor(TextChoice):
     """
     Sets the color used for uncollected time attack gears.
     Can also be set to a hex color code (e.g. '#E91E63') for a custom color.
+
+    Random Per Gear will make each gear determine its color on load (this is not consistent between loading screens).
     """
     display_name = "Time Attack Gear Color"
     option_vanilla_green = "vanilla_green"
+    option_random_per_gear = "random_per_gear"
     option_gold = "gold"
     option_red = "red"
     option_cyan = "cyan"
@@ -1126,8 +1144,11 @@ class TimeAttackGearColor(TextChoice):
         # https://docs.unity3d.com/2020.3/Documentation/ScriptReference/ColorUtility.TryParseHtmlString.html
         if text.lower() in ["red", "cyan", "blue", "darkblue", "lightblue", "purple", "yellow", "lime", "fuchsia",
                             "white", "silver", "grey", "black", "orange", "brown", "maroon", "green", "olive", "navy",
-                            "teal", "aqua", "magenta", "vanilla_green", "gold"]:
+                            "teal", "aqua", "magenta", "vanilla_green", "gold", "random_per_gear"]:
             return cls(text.lower())
+        # Allow aliasing "random per gear" to the version with underscores
+        if text.lower() == "random per gear":
+            return "random_per_gear"
         # Interpret "random" as a completely random hex code
         if text.lower() == "random":
             return cls(f"#{random.randbytes(3).hex().upper()}")
@@ -1293,6 +1314,7 @@ class YellowTaxiOptions(PerGameCommonOptions):
     easy_alien_mosk: EasyAlienMosk
     morios_mind_laser_behavior: MoriosMindLaserBehavior
     quick_pickups: QuickPickups
+    collected_gears_give_time: CollectedGearsGiveTime
     start_inventory_from_pool: StartInventoryPool
     trap_fill_percent: TrapFillPercent
     trap_distribution: TrapDistribution
@@ -1398,6 +1420,7 @@ option_groups = [
         "Quality of Life Options",
         [
             QuickPickups,
+            CollectedGearsGiveTime,
             ShopHints,
             PurchaseRebatePercent,
             EasyAlienMosk,
