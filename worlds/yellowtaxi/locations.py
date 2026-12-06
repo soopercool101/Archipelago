@@ -67,13 +67,25 @@ def create_locations(world: YellowTaxiWorld) -> None:
         if "safes" in reg.keys() and (world.options.safesanity or world.using_ut):
             locations = locations | reg["safes"]
             world.num_filler += len(reg["safes"])
+            if (region.name == "Arcade Panik - Starting Area" and
+                    world.options.strikesanity.value == world.options.strikesanity.option_match_options):
+                locations = locations | data_loader.arcade_panik_strike_safes
+                world.num_filler += 2
         if "chests" in reg.keys() and (world.options.chestsanity or world.using_ut):
             if use_simple_chestsanity:
                 locations = locations | reg["chests"]
                 world.num_filler += len(reg["chests"])
+                if (region.name == "Arcade Panik - Starting Area" and
+                        world.options.strikesanity.value == world.options.strikesanity.option_match_options):
+                    locations = locations | data_loader.arcade_panik_strike_chests
+                    world.num_filler += 2
             else:
                 for chest, chest_id in reg["chests"].items():
                     chests += [(region, {chest: chest_id})]
+                if (region.name == "Arcade Panik - Starting Area" and
+                        world.options.strikesanity.value == world.options.strikesanity.option_match_options):
+                    for chest, chest_id in data_loader.arcade_panik_strike_chests.items():
+                        chests += [(region, {chest: chest_id})]
         if "coinbags" in reg.keys() and (world.options.coinbagsanity or world.using_ut):
             if use_simple_coinbagsanity:
                 locations = locations | reg["coinbags"]
@@ -446,6 +458,8 @@ def get_special_locations(world: Union[YellowTaxiWorld | None], region_name: str
                     "Event: Pick up Psycho Taxi Cartridge", "Psycho Taxi Cartridge",
                     location_type=YellowTaxiLocation, item_type=items.YellowTaxiItem
                 )
+            if world is None or world.options.strikesanity.value == world.options.strikesanity.option_full:
+                locations = locations | data_loader.arcade_panik_strike_safes | data_loader.arcade_panik_strike_chests
         case "Pizza Time - Starting Area":
             if world is None or world.options.pizza_wheels != world.options.pizza_wheels.option_off:
                 locations["Pizza Time - Talk to MacPizza"] = 2_07_99999

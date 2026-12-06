@@ -444,6 +444,21 @@ class Checkpointsanity(Toggle):
 
     display_name = "Checkpointsanity"
 
+class Strikesanity(Choice):
+    """
+    Adds non-gear drops from bowling strikes as locations.
+
+    Match Options: Adds safes and chests from strikes as locations according to the relevant safe/chestsanity options.
+    Full: All strike drops will be locations, regardless of safe/chestsanity options.
+    """
+    display_name = "Strikesanity"
+
+    option_disabled = 0
+    option_match_options = 1
+    option_full = 2
+
+    default = option_match_options
+
 class Safesanity(Toggle):
     """
     Adds freestanding safes as locations.
@@ -1250,6 +1265,7 @@ class YellowTaxiOptions(PerGameCommonOptions):
     hatsanity: Hatsanity
     hatsanity_filler_hats: HatsanityFillerHats
     checkpointsanity: Checkpointsanity
+    strikesanity: Strikesanity
     safesanity: Safesanity
     chestsanity: Chestsanity
     chestsanity_percent: ChestsanityPercent
@@ -1312,6 +1328,7 @@ option_groups = [
             Hatsanity,
             HatsanityFillerHats,
             Checkpointsanity,
+            Strikesanity,
             Safesanity,
             Chestsanity,
             ChestsanityPercent,

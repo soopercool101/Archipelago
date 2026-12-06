@@ -182,6 +182,16 @@ hat_prices : Dict[str, int] = {
     ItemNames.burger_hat: 0,
 }
 
+arcade_panik_strike_safes : Dict[str, int | None] = {
+    "Arcade Panik - Safe From Big Bowling Center Left Lane Strike": 4_03_10120,
+    "Arcade Panik - Safe From Big Bowling Center Right Lane Strike": 4_03_10080
+}
+
+arcade_panik_strike_chests : Dict[str, int | None] = {
+    "Arcade Panik - Chest From Big Bowling Far Left Lane Strike": 4_03_10140,
+    "Arcade Panik - Chest From Big Bowling Far Right Lane Strike": 4_03_10060
+}
+
 # Load static locations list
 def get_all_locations(json_data: Dict[str, Any]) -> Dict[str, int | None]:
     # Get all location ids from JSON
