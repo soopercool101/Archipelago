@@ -99,7 +99,7 @@
     "Punk Morio Near Dreaming Pipe": {
       "ID": 121500027,
       "Region": "Morio's Mind - Outside Dreaming Entrance",
-      "Rule": "NoLaser | PassLaser & X1/J1"
+      "Rule": "NoLasers | PassLaser & X1/J1"
     },
     "Edna Mode Morio Near Left Side Path Midway Checkpoint": {
       "ID": 121500021,
@@ -136,7 +136,7 @@
       "Rule": "J1 | X1+B1"
     },
     "Ray Volver Behind Buildings on Upper Level": {
-      "ID": 201500028
+      "ID": 201510060
     },
     "Gertrudona Behind Buildings on Upper Level": {
       "ID": 201500025
@@ -157,7 +157,7 @@
       "ID": 201500019
     },
     "Ray Volver Near Park on Middle Level": {
-      "ID": 201500028
+      "ID": 201510030
     },
     "3 Times MMA World Champion! Near Big Slope Road on Middle Level": {
       "ID": 201500016
