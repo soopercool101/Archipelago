@@ -29,6 +29,8 @@ regions_json_data : Dict[str, Any] = (load_json_data("LXX.special.json") |
                                       load_json_data("L19.protricks.json")
                                       )
 
+faresanity_data : Dict[str, Any] = load_json_data("fares.json")
+
 original_portal_level_order : List[str] = [
     "Morio's Home",
     "Bombeach",
@@ -123,7 +125,6 @@ special_starting_areas : Dict[str, str] = {
     "Morio's Home": "Morio's Island",
     "Arcade Panik": "Arcade Plaza",
     "Tosla's Offices": "Tosla Square",
-    "Psycho Taxi": "",
 }
 
 hat_prices : Dict[str, int] = {
@@ -224,6 +225,16 @@ def get_all_locations(json_data: Dict[str, Any]) -> Dict[str, int | None]:
                 all_location_groups[reg["sublevel"]].add(location)
             else:
                 all_location_groups[reg["sublevel"]] = {location}
+
+    for key in faresanity_data.keys():
+        faresanity_locs = locations.get_all_faresanity_locations(key)
+        for location in faresanity_locs:
+            if key in all_location_groups:
+                all_location_groups[key].add(location)
+            else:
+                all_location_groups[key] = {location}
+
+        game_locations.update(faresanity_locs)
 
 
     return game_locations

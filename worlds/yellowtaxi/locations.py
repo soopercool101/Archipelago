@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from math import floor
-from typing import Dict, List, TYPE_CHECKING, Union
+from typing import Dict, List, TYPE_CHECKING, Union, Any
 
 from BaseClasses import Location, Region, LocationProgressType
 
@@ -32,7 +32,7 @@ def create_locations(world: YellowTaxiWorld) -> None:
                                     (world.options.coinsanity_non_filler_cap >= 100 and
                                      world.options.coinsanity_percent >= 100))
     for region in world.get_regions():
-        if region.name == "Menu":
+        if region.name in ["Menu", "Psycho Taxi - Starting Area"]:
             continue
         reg = regions_json_data[region.name]
         level : str = reg["level"]
@@ -153,6 +153,14 @@ def create_locations(world: YellowTaxiWorld) -> None:
                 loc : Location = world.get_location(list(coin_data[1].keys())[0])
                 loc.progress_type = LocationProgressType.EXCLUDED
 
+    # Faresanity
+    create_faresanity_locations(world, "Bombeach", world.options.bombeach_fare_location_count.value)
+    create_faresanity_locations(world, "Pizza Time", world.options.pizza_time_fare_location_count.value)
+    create_faresanity_locations(world, "Maurizio's City", world.options.maurizios_city_fare_location_count.value)
+    create_faresanity_locations(world, "Morio's Mind", world.options.morios_mind_fare_location_count.value)
+    # TODO: Faresanity for Fecal Matters and Flushed Away
+    create_faresanity_locations(world, "Psycho Taxi", world.options.psycho_taxi_fare_location_count.value)
+
     # Add Victory event
     if world.options.goal == world.options.goal.option_bombeach_boss:
         world.get_region("Bombeach - Starting Area").add_event(
@@ -169,6 +177,42 @@ def create_locations(world: YellowTaxiWorld) -> None:
             "Event: Help Maurizio", "Victory",
             location_type=YellowTaxiLocation, item_type=items.YellowTaxiItem
         )
+
+def get_all_faresanity_locations(level_name: str) -> Dict[str, int | None]:
+    return create_faresanity_locations(None, level_name, 999)
+
+def create_faresanity_locations(world: Union[YellowTaxiWorld | None], level_name: str, max_fares: int) -> Dict[str, int | None]:
+    if max_fares == 0 or (world is not None and level_name not in world.included_levels):
+        return {}
+    faresanity_data = data_loader.faresanity_data[level_name]
+    included_fares : Dict[str, Any] = faresanity_data
+    if world is not None and max_fares < len(faresanity_data):
+        included_fares = { key: value for key, value in world.random.sample(sorted(faresanity_data.items()), max_fares) }
+
+    fare_location_data : Dict[str, int | None] = {}
+    for fare_name, fare_data in included_fares.items():
+        fare_location_name = f"{level_name} - Faresanity - {fare_name}"
+        fare_location : Dict[str, int | None] = { fare_location_name : int(fare_data["ID"]) }
+
+        # Add to the relevant region, starting area by default
+        if world is not None:
+            # Default assumes starting area, but override if needed
+            region_name : str = f"{level_name} - Starting Area"
+            if "Region" in fare_data.keys():
+                region_name = fare_data["Region"]
+
+            world.get_region(region_name).add_locations(fare_location)
+            # Track the rule if needed, to be used by the rule factory later
+            if "Rule" in fare_data.keys():
+                fare_rule : tuple[str, str] = fare_location_name, fare_data["Rule"]
+                if region_name in world.faresanity_rules.keys():
+                    world.faresanity_rules[region_name].append(fare_rule)
+                else:
+                    world.faresanity_rules[region_name] = [fare_rule]
+
+        fare_location_data = fare_location_data | fare_location
+
+    return fare_location_data
 
 def create_hat_events(world: YellowTaxiWorld, region: Region, subarea_name: str, hat_dict: dict[str, int]):
     # No hats, return early
@@ -627,7 +671,7 @@ def fix_location_deficit(world: YellowTaxiWorld):
                 if not created_time_trial_moves:
                     location_deficit += 4
                     created_time_trial_moves = True
-            elif level != "Psycho Taxi":
+            elif level != "Psycho Taxi" or world.options.psycho_taxi_fare_location_count > 0:
                 location_deficit += 4
 
     if world.options.shuffle_spin_attack.value == world.options.shuffle_spin_attack.option_progressive:

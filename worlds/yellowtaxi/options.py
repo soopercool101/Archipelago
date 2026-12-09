@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 from Options import (Choice, OptionGroup, PerGameCommonOptions, Range, Toggle, DefaultOnToggle, DeathLink, FreeText,
                      StartInventoryPool, TextChoice, OptionSet, OptionError, OptionCounter)
+from . import data_loader
 from .items import TRAPS
 
 class Goal(Choice):
@@ -555,6 +556,51 @@ class PizzasanityCount(Range):
     range_start = 1
     range_end = 5
     default = 5
+
+class BombeachFareLocationCount(Range):
+    """
+    How many non-gear fares in Bombeach will be AP locations?
+    """
+    display_name = "Bombeach Fare Location Count"
+    range_start = 0
+    range_end = len(data_loader.faresanity_data["Bombeach"])
+    default = 0
+
+class PizzaTimeFareLocationCount(Range):
+    """
+    How many non-gear fares in Pizza Time will be AP locations?
+    """
+    display_name = "Pizza Time Fare Location Count"
+    range_start = 0
+    range_end = len(data_loader.faresanity_data["Bombeach"])
+    default = 0
+
+class MauriziosCityFareLocationCount(Range):
+    """
+    How many non-gear fares in Maurizio's City will be AP locations?
+    """
+    display_name = "Maurizio's City Fare Location Count"
+    range_start = 0
+    range_end = len(data_loader.faresanity_data["Maurizio's City"])
+    default = 0
+
+class MoriosMindFareLocationCount(Range):
+    """
+    How many non-gear fares in Morio's Mind will be AP locations?
+    """
+    display_name = "Morio's Mind Fare Location Count"
+    range_start = 0
+    range_end = len(data_loader.faresanity_data["Morio's Mind"])
+    default = 0
+
+class PsychoTaxiFareLocationCount(Range):
+    """
+    How many fares in Psycho Taxi will be AP locations?
+    """
+    display_name = "Psycho Taxi Fare Location Count"
+    range_start = 0
+    range_end = len(data_loader.faresanity_data["Psycho Taxi"])
+    default = 0
 
 class EarlyMove(Toggle):
     """
@@ -1298,6 +1344,11 @@ class YellowTaxiOptions(PerGameCommonOptions):
     cheesesanity: Cheesesanity
     pizzasanity: Pizzasanity
     pizzasanity_count: PizzasanityCount
+    bombeach_fare_location_count: BombeachFareLocationCount
+    pizza_time_fare_location_count: PizzaTimeFareLocationCount
+    maurizios_city_fare_location_count: MauriziosCityFareLocationCount
+    morios_mind_fare_location_count: MoriosMindFareLocationCount
+    psycho_taxi_fare_location_count: PsychoTaxiFareLocationCount
     early_move: EarlyMove
     shuffle_flip_o_will: ShuffleFlipOWill
     allow_top_down_jumps: AllowTopDownJumps
@@ -1361,6 +1412,11 @@ option_groups = [
             Cheesesanity,
             Pizzasanity,
             PizzasanityCount,
+            BombeachFareLocationCount,
+            PizzaTimeFareLocationCount,
+            MauriziosCityFareLocationCount,
+            MoriosMindFareLocationCount,
+            PsychoTaxiFareLocationCount,
         ],
     ),
     OptionGroup(

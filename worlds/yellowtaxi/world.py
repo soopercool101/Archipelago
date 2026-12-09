@@ -2,7 +2,7 @@ import logging
 import math
 import typing
 from collections.abc import Mapping
-from typing import Any, ClassVar, Dict, List, Set, Optional, Tuple
+from typing import Any, ClassVar, Dict, List, Set, Optional
 
 from BaseClasses import MultiWorld, Region, Entrance
 from Options import Option, OptionError
@@ -170,6 +170,8 @@ class YellowTaxiWorld(World):
         self.hat_locations : List[str] = []
         self.unique_hats : Set[int] = set()
         self.hat_prices : Dict[int, int] = {}
+        # Faresanity rules
+        self.faresanity_rules : Dict[str, list[tuple[str, str]]] = {}
 
         self.using_ut : bool = False
         # UT only

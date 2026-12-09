@@ -1,0 +1,230 @@
+{
+  "Bombeach": {
+    "Irono Near the Beach Hotel": {
+      "ID": 11500006
+    },
+    "3 Times MMA World Champion! Near the Hub Portal": {
+      "ID": 11500009
+    },
+    "Morco Near the Beach": {
+      "ID": 11500011
+    },
+    "Primula Near the Pier": {
+      "ID": 11500175
+    },
+    "Doggo on the Beach": {
+      "ID": 11500015
+    },
+    "Romanone on the Beach": {
+      "ID": 11500008
+    },
+    "Pino Pinguino Near Hat World": {
+      "ID": 11500007
+    },
+    "Pietro Parcheggio Near Hat World": {
+      "ID": 11500017
+    },
+    "Gonono on Desert Island": {
+      "ID": 11500013
+    },
+    "3 Times MMA World Champion! in the Ocean": {
+      "ID": 11500019
+    },
+    "3 Times MMA World Champion! Near Mario's Pizza": {
+      "ID": 11500010
+    }
+  },
+  "Pizza Time": {
+    "Pizza Man Near Hat World": {
+      "ID": 21500006
+    },
+    "Pietro Parcheggio Near First Oil Pump": {
+      "ID": 21500013
+    },
+    "Pizza Man Near 400° Oven": {
+      "ID": 21500007
+    },
+    "Pietro Parcheggio Near Bunny Arch": {
+      "ID": 21500012
+    },
+    "Cesira Near 600° Oven": {
+      "ID": 21500015
+    },
+    "Pietro Parcheggio Near Tonino's Pizza": {
+      "ID": 21500011
+    },
+    "Pizza Man Near Tonino's Pizza": {
+      "ID": 21500008
+    },
+    "Pietro Parcheggio Near Mario's Pizza": {
+      "ID": 21500010
+    }
+  },
+  "Maurizio's City": {
+    "Cesira Near Start": {
+      "ID": 91500104
+    },
+    "Bruh Near Lowest Level Cheese Shop": {
+      "ID": 91500261
+    },
+    "Shaborio Wavorio Near Oil Pump on Lower Middle Level": {
+      "ID": 91500114,
+      "Rule": "B1/J1"
+    },
+    "Umarell Near I-Tech": {
+      "ID": 91500309
+    },
+    "Ray Volver Near Cliff on Upper Middle Level": {
+      "ID": 91500124
+    }
+  },
+  "Morio's Mind": {
+    "Shirtless Morio Near Start": {
+      "ID": 121500001,
+      "Rule": "{Morio's Mind - Left Path}"
+    },
+    "Piccolo Morio Near Start": {
+      "ID": 121500002,
+      "Rule": "PassLaser"
+    },
+    "Goku Morio Near Right Side Path Midway Checkpoint": {
+      "ID": 121500020,
+      "Region": "Morio's Mind - Starting Area (Laser Range)"
+    },
+    "Alien Mosk Morio Near Password": {
+      "ID": 121500025,
+      "Region": "Morio's Mind - Starting Area (Laser Range)",
+      "Rule": "X2/J1/B1"
+    },
+    "Punk Morio Near Dreaming Pipe": {
+      "ID": 121500027,
+      "Region": "Morio's Mind - Outside Dreaming Entrance",
+      "Rule": "NoLaser | PassLaser & X1/J1"
+    },
+    "Edna Mode Morio Near Left Side Path Midway Checkpoint": {
+      "ID": 121500021,
+      "Region": "Morio's Mind - Left Path"
+    }
+  },
+  "Psycho Taxi": {
+    "Dave Diver Near Upper Level Plaza": {
+      "ID": 201500022
+    },
+    "Mannequoni Near Upper Level Plaza": {
+      "ID": 201500043
+    },
+    "Gonono Near Upper Level Plaza": {
+      "ID": 201500023
+    },
+    "Pietro Parcheggio Near Upper Level Plaza": {
+      "ID": 201500008
+    },
+    "Shaboiardo Near Upper Level Plaza": {
+      "ID": 201500039
+    },
+    "Morcella on Upper Level Behind Start": {
+      "ID": 201500032
+    },
+    "Cesira on Upper Level Outer Road": {
+      "ID": 201500007
+    },
+    "Pizza Man on Upper Level Outer Road": {
+      "ID": 201500024
+    },
+    "Morco on Upper Level Outer Road": {
+      "ID": 201500037,
+      "Rule": "J1 | X1+B1"
+    },
+    "Ray Volver Behind Buildings on Upper Level": {
+      "ID": 201500028
+    },
+    "Gertrudona Behind Buildings on Upper Level": {
+      "ID": 201500025
+    },
+    "Dave Diver on Path Between Upper and Middle Levels": {
+      "ID": 201500041
+    },
+    "Mummy Near Arch on Middle Level": {
+      "ID": 201500029
+    },
+    "Shaboiardo Near Gimmy's by the Park on Middle Level": {
+      "ID": 201500020
+    },
+    "Doggo in Park on Middle Level": {
+      "ID": 201500021
+    },
+    "Shaborio Wavorio in Park on Middle Level": {
+      "ID": 201500019
+    },
+    "Ray Volver Near Park on Middle Level": {
+      "ID": 201500028
+    },
+    "3 Times MMA World Champion! Near Big Slope Road on Middle Level": {
+      "ID": 201500016
+    },
+    "Dave Diver Near Big Slope Road on Middle Level": {
+      "ID": 201500042
+    },
+    "3 Times MMA World Champion! on Hotel on Middle Level": {
+      "ID": 201500038,
+      "Rule": "J1 | X1+B1"
+    },
+    "Irono Near Gimmy's in Town on Middle Level": {
+      "ID": 201500034
+    },
+    "Pummarola in Town on Middle Level": {
+      "ID": 201500017
+    },
+    "Umarell Near Town on Middle Level": {
+      "ID": 201500026
+    },
+    "Busy Man Near Town on Middle Level": {
+      "ID": 201500027
+    },
+    "Umarell on Back Path Between Upper and Lower Levels": {
+      "ID": 201500033
+    },
+    "Umarell on Lower Level Near Path to Upper Level": {
+      "ID": 201500018
+    },
+    "Shaborio Wavorio on Lower Level Near Path to Upper Level": {
+      "ID": 201500035
+    },
+    "Morcella Surrounded by Fences Near Ocean on Lower Level": {
+      "ID": 201500040
+    },
+    "Carolona on the Narrow Pier": {
+      "ID": 201500031
+    },
+    "Uigliam in Fenced-in Area on Lower Level": {
+      "ID": 201500030
+    },
+    "Tina Near Beach on Lower Level": {
+      "ID": 201500013
+    },
+    "Pino Pinguino Near Mario's Pizza on Lower Level": {
+      "ID": 201500009
+    },
+    "Morco Near Big Slope Road on Lower Level": {
+      "ID": 201500015
+    },
+    "Dave Diver on the Wide Pier": {
+      "ID": 201500036
+    },
+    "Irono Near Pyramids on Beach": {
+      "ID": 201500014
+    },
+    "Mummy on Tower Near Pyramids on Beach": {
+      "ID": 201500000
+    },
+    "Dave Diver in Ocean Right Side": {
+      "ID": 201500010
+    },
+    "Dave Diver in Ocean Center": {
+      "ID": 201500011
+    },
+    "Dave Diver in Ocean Left Side": {
+      "ID": 201500012
+    }
+  }
+}

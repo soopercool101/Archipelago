@@ -464,7 +464,7 @@ def create_all_items(world: YellowTaxiWorld) -> None:
                     itempool += [world.create_item("Progressive Boost (Time Attacks)") for _ in range(2)]
                     itempool += [world.create_item("Progressive Jump (Time Attacks)") for _ in range(2)]
                     created_time_trial_moves = True
-            elif level != "Psycho Taxi":
+            elif level != "Psycho Taxi" or world.options.psycho_taxi_fare_location_count > 0:
                 itempool += [world.create_item(f"Progressive Boost ({level})") for _ in range(2)]
                 itempool += [world.create_item(f"Progressive Jump ({level})") for _ in range(2)]
 

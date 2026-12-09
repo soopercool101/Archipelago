@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import math
-from typing import TYPE_CHECKING, Callable, Mapping, Union, override, ClassVar
+from typing import TYPE_CHECKING, Callable, Mapping, Union, override, ClassVar, Dict, Any
 
 from NetUtils import JSONMessagePart
 from rule_builder.options import OptionFilter
@@ -27,7 +27,14 @@ def set_all_entrance_location_rules(world: YellowTaxiWorld, rf: RuleFactory) -> 
         region_name = region.name
         if region_name == "Menu": # Menu doesn't have json data or any rules
             continue
-        reg = regions_json_data[region_name]
+
+        reg : Dict[str, Any] = {}
+        if region_name == "Psycho Taxi - Starting Area":
+            reg = {
+                "level": "Psycho Taxi"
+            }
+        else:
+            reg = regions_json_data[region_name]
 
         if world.options.shuffle_flip_o_will.value == world.options.shuffle_flip_o_will.option_per_level:
             if reg["level"] == "Crash Test Industries":
@@ -78,6 +85,11 @@ def set_all_entrance_location_rules(world: YellowTaxiWorld, rf: RuleFactory) -> 
         if "specialrules" in reg.keys():
             for location, rule in reg["specialrules"].items():
                 rf.assign_location_rule(location, rule)
+
+        # Faresanity rules
+        if region_name in world.faresanity_rules:
+            for loc, rule in world.faresanity_rules[region_name]:
+                rf.assign_location_rule(loc, rule)
 
     # Hats
     for hat in world.hat_locations:
