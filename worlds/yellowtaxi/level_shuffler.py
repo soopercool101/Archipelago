@@ -159,7 +159,10 @@ def get_level_order(options: YellowTaxiOptions, random: Random, goal_portal : st
             if shuffled_portals and not options.open_grannys_island:
                 # Don't let 1st portal be Fecal Matters, Rocket, Psycho Taxi, or Getting Gud!
                 # None of these levels have immediate access to locations on most settings
-                if valid_levels[0] in ["Fecal Matters", "Mosk's Rocket", "Psycho Taxi", "Getting Gud!"]:
+                if valid_levels[0] in ["Fecal Matters", "Mosk's Rocket", "Getting Gud!"]:
+                    continue
+                # Psycho Taxi can only be first level if it has some fares. Some have rules so ensure at least 4
+                if valid_levels[0] == "Psycho Taxi" and options.psycho_taxi_fare_location_count <= 3:
                     continue
                 # Don't let Morio's Mind be the first level on Expert 0 (Mind is highly open but *really* hard)
                 if options.expert_level == 0 and valid_levels[0] == "Morio's Mind":
@@ -220,7 +223,7 @@ def get_level_order(options: YellowTaxiOptions, random: Random, goal_portal : st
     return portal_order + grannys_order + misc_order
 
 def remove_worthless_level_from_pool(options: YellowTaxiOptions, random: Random, valid_levels: List[str]) -> bool:
-    if "Psycho Taxi" in valid_levels:
+    if "Psycho Taxi" in valid_levels and options.psycho_taxi_fare_location_count <= 0:
         valid_levels.remove("Psycho Taxi")
         return True
 
