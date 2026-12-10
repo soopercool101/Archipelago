@@ -146,79 +146,87 @@ def get_level_order(options: YellowTaxiOptions, random: Random, goal_portal : st
         return level_order
 
     valid_levels: List[str] = valid_portals + valid_grannys + valid_misc
-    if not options.use_separate_entrance_pools and len(valid_levels) > 0:
-        while len(valid_levels) > len(level_order) - level_order.count("Excluded"):
-            if remove_worthless_level_from_pool(options, random, valid_levels):
-                continue
-            break
-
-        # Run randomization until placement passes important tests
-        while True:
-            random.shuffle(valid_levels)
-            # Closed Granny's Island has a very restrictive start. Make sure first portal remedies this somewhat
-            if shuffled_portals and not options.open_grannys_island:
-                # Don't let 1st portal be Fecal Matters, Rocket, Psycho Taxi, or Getting Gud!
-                # None of these levels have immediate access to locations on most settings
-                if valid_levels[0] in ["Fecal Matters", "Mosk's Rocket", "Getting Gud!"]:
-                    continue
-                # Psycho Taxi can only be first level if it has some fares. Some have rules so ensure at least 4
-                if valid_levels[0] == "Psycho Taxi" and options.psycho_taxi_fare_location_count <= 3:
-                    continue
-                # Don't let Morio's Mind be the first level on Expert 0 (Mind is highly open but *really* hard)
-                if options.expert_level == 0 and valid_levels[0] == "Morio's Mind":
-                    continue
-                # If time attacks don't have gears, don't let the first level be a time attack
-                if not options.time_trial_gears and valid_levels[0].endswith("!"):
-                    continue
-            break
-        valid_level_index : int = 0
+    if not options.use_separate_entrance_pools:
         current_level_order : List[str] = []
-        if shuffled_portals:
-            for i in range(0, len(portal_order)):
-                # Don't move goal or excluded levels
-                if level_order[i] == "Excluded" or level_order[i] == goal_portal:
-                    current_level_order += [level_order[i]]
+        if len(valid_levels) > 0:
+            while len(valid_levels) > len(level_order) - level_order.count("Excluded"):
+                if remove_worthless_level_from_pool(options, random, valid_levels):
                     continue
+                break
+
+            # Run randomization until placement passes important tests
+            while True:
+                random.shuffle(valid_levels)
+                # Closed Granny's Island has a very restrictive start. Make sure first portal remedies this somewhat
+                if shuffled_portals and not options.open_grannys_island:
+                    # Don't let 1st portal be Fecal Matters, Rocket, Psycho Taxi, or Getting Gud!
+                    # None of these levels have immediate access to locations on most settings
+                    if valid_levels[0] in ["Fecal Matters", "Mosk's Rocket", "Getting Gud!"]:
+                        continue
+                    # Psycho Taxi can only be first level if it has some fares. Some have rules so ensure at least 4
+                    if valid_levels[0] == "Psycho Taxi" and options.psycho_taxi_fare_location_count <= 3:
+                        continue
+                    # Don't let Morio's Mind be the first level on Expert 0 (Mind is highly open but *really* hard)
+                    if options.expert_level == 0 and valid_levels[0] == "Morio's Mind":
+                        continue
+                    # If time attacks don't have gears, don't let the first level be a time attack
+                    if not options.time_trial_gears and valid_levels[0].endswith("!"):
+                        continue
+                break
+            valid_level_index : int = 0
+            if shuffled_portals:
+                for i in range(0, len(portal_order)):
+                    # Don't move goal or excluded levels
+                    if level_order[i] == "Excluded" or level_order[i] == goal_portal:
+                        current_level_order += [level_order[i]]
+                        continue
+                    current_level_order += [valid_levels[valid_level_index]]
+                    valid_level_index += 1
+            else:
+                current_level_order += portal_order
+            if shuffled_grannys:
+                for i in range(0, len(grannys_order)):
+                    if level_order[i + len(portal_order)] == "Excluded":
+                        current_level_order += [level_order[i + len(portal_order)]]
+                        continue
+                    current_level_order += [valid_levels[valid_level_index]]
+                    valid_level_index += 1
+            else:
+                current_level_order += grannys_order
+
+            if options.rocket_unlock_condition.value == options.rocket_unlock_condition.option_exclude:
+                current_level_order += ["Excluded"]
+            elif options.shuffle_rocket_entrance:
                 current_level_order += [valid_levels[valid_level_index]]
                 valid_level_index += 1
-        else:
-            current_level_order += portal_order
-        if shuffled_grannys:
-            for i in range(0, len(grannys_order)):
-                if level_order[i + len(portal_order)] == "Excluded":
-                    current_level_order += [level_order[i + len(portal_order)]]
-                    continue
+            else:
+                current_level_order += ["Mosk's Rocket"]
+
+            if options.shuffle_time_trial_entrances:
+                for i in range(0, 3):
+                    current_level_order += [valid_levels[valid_level_index]]
+                    valid_level_index += 1
+            else:
+                current_level_order += list(miscellaneous_level_order[1:4])
+
+            if (options.psycho_taxi_unlock_condition.value == options.psycho_taxi_unlock_condition.option_exclude or
+                    (options.psycho_taxi_unlock_condition.value == options.psycho_taxi_unlock_condition.option_vanilla
+                     and "Arcade Panik" not in current_level_order)):
+                current_level_order += ["Excluded"]
+            elif options.shuffle_psycho_taxi_entrance:
                 current_level_order += [valid_levels[valid_level_index]]
                 valid_level_index += 1
-        else:
-            current_level_order += grannys_order
+            else:
+                current_level_order += ["Psycho Taxi"]
 
-        if options.rocket_unlock_condition.value == options.rocket_unlock_condition.option_exclude:
-            current_level_order += ["Excluded"]
-        elif options.shuffle_rocket_entrance:
-            current_level_order += [valid_levels[valid_level_index]]
-            valid_level_index += 1
+            return current_level_order
         else:
-            current_level_order += ["Mosk's Rocket"]
-
-        if options.shuffle_time_trial_entrances:
-            for i in range(0, 3):
-                current_level_order += [valid_levels[valid_level_index]]
-                valid_level_index += 1
-        else:
-            current_level_order += list(miscellaneous_level_order[1:4])
-
-        if (options.psycho_taxi_unlock_condition.value == options.psycho_taxi_unlock_condition.option_exclude or
-                (options.psycho_taxi_unlock_condition.value == options.psycho_taxi_unlock_condition.option_vanilla
-                 and "Arcade Panik" not in current_level_order)):
-            current_level_order += ["Excluded"]
-        elif options.shuffle_psycho_taxi_entrance:
-            current_level_order += [valid_levels[valid_level_index]]
-            valid_level_index += 1
-        else:
-            current_level_order += ["Psycho Taxi"]
-
-        return current_level_order
+            current_level_order = portal_order + grannys_order + misc_order
+            if (options.psycho_taxi_unlock_condition.value == options.psycho_taxi_unlock_condition.option_exclude or
+                    (options.psycho_taxi_unlock_condition.value == options.psycho_taxi_unlock_condition.option_vanilla
+                     and "Arcade Panik" not in current_level_order)):
+                current_level_order[18] = "Excluded"
+            return current_level_order
 
     return portal_order + grannys_order + misc_order
 

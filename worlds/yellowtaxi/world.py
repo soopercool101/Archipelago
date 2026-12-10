@@ -156,6 +156,7 @@ class YellowTaxiWorld(World):
         self.final_portal_cost : int = 0
         self.highest_portal_cost : int = 0
         self.goal_levels : List[str] = ["Bombeach"]
+        self.psycho_taxi_exists : bool = False
         # These are used to simplify logic and region inclusion rules
         # Sometimes not shuffling these results in them not existing, if the related level isn't in the game
         self.has_golden_spring_access : bool = False

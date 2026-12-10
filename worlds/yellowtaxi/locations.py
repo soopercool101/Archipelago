@@ -67,16 +67,16 @@ def create_locations(world: YellowTaxiWorld) -> None:
         if "safes" in reg.keys() and (world.options.safesanity or world.using_ut):
             locations = locations | reg["safes"]
             world.num_filler += len(reg["safes"])
-            if (region.name == "Arcade Panik - Starting Area" and
-                    world.options.strikesanity.value == world.options.strikesanity.option_match_options):
+            if (region.name == "Arcade Panik - Starting Area" and (world.using_ut or
+                    world.options.strikesanity.value == world.options.strikesanity.option_match_options)):
                 locations = locations | data_loader.arcade_panik_strike_safes
                 world.num_filler += 2
         if "chests" in reg.keys() and (world.options.chestsanity or world.using_ut):
             if use_simple_chestsanity:
                 locations = locations | reg["chests"]
                 world.num_filler += len(reg["chests"])
-                if (region.name == "Arcade Panik - Starting Area" and
-                        world.options.strikesanity.value == world.options.strikesanity.option_match_options):
+                if (region.name == "Arcade Panik - Starting Area" and (world.using_ut or
+                        world.options.strikesanity.value == world.options.strikesanity.option_match_options)):
                     locations = locations | data_loader.arcade_panik_strike_chests
                     world.num_filler += 2
             else:
@@ -182,6 +182,8 @@ def get_all_faresanity_locations(level_name: str) -> Dict[str, int | None]:
     return create_faresanity_locations(None, level_name, 999)
 
 def create_faresanity_locations(world: Union[YellowTaxiWorld | None], level_name: str, max_fares: int) -> Dict[str, int | None]:
+    if world is not None and world.using_ut:
+        max_fares = 999
     if max_fares == 0 or (world is not None and level_name not in world.included_levels):
         return {}
     faresanity_data = data_loader.faresanity_data[level_name]
@@ -191,7 +193,7 @@ def create_faresanity_locations(world: Union[YellowTaxiWorld | None], level_name
 
     fare_location_data : Dict[str, int | None] = {}
     for fare_name, fare_data in included_fares.items():
-        fare_location_name = f"{level_name} - Faresanity - {fare_name}"
+        fare_location_name = f"{level_name} - Fare from {fare_name}"
         fare_location : Dict[str, int | None] = { fare_location_name : int(fare_data["ID"]) }
 
         # Add to the relevant region, starting area by default

@@ -65,8 +65,10 @@ def create_all_regions(world: YellowTaxiWorld) -> None:
                                                         ut_sort_region_counters[reg["level"]])
             world.ut_sort_region_dict[reg_name] = ut_sorted_sublevels[reg["sublevel"]]
     # Psycho Taxi is just one region, no need to overcomplicate it with json
-    if "Psycho Taxi" in world.included_levels:
+    # Only make this region if Psycho Taxi has locations
+    if "Psycho Taxi" in world.included_levels and (world.using_ut or world.options.psycho_taxi_fare_location_count > 0):
         regions += [Region("Psycho Taxi - Starting Area", world.player, world.multiworld)]
+        world.psycho_taxi_exists = True
 
     world.multiworld.regions += regions
 
@@ -113,6 +115,8 @@ def connect_regions(world: YellowTaxiWorld) -> None:
                     warp_index = original_level_order.index(warp[1][0][8:])
                     connecting_level : str = world.level_order[warp_index]
                     if connecting_level == "Excluded":
+                        continue
+                    if connecting_level == "Psycho Taxi" and not world.psycho_taxi_exists:
                         continue
                     starting_area : str = connecting_level
                     if starting_area in special_starting_areas.keys():

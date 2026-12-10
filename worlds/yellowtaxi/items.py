@@ -387,8 +387,9 @@ def create_item_with_correct_classification(world: YellowTaxiWorld, name: str) -
                 world.options.morios_mind_laser_behavior.option_morios_brain_or_inception_top_hat
             ]):
         classification = ItemClassification.progression
-    elif name == "Psycho Taxi Cartridge" and world.options.shuffle_psycho_taxi_entrance:
-        classification = ItemClassification.progression # Leads to an actual level, presumedly
+    elif name == "Psycho Taxi Cartridge" and (world.options.shuffle_psycho_taxi_entrance or
+                                              world.options.psycho_taxi_fare_location_count > 0):
+        classification = ItemClassification.progression # Leads to an actual level or there are psycho taxi locations
     elif name == "Pizza Wheels":
         if world.options.pizza_wheels == world.options.pizza_wheels.option_useful:
             classification = ItemClassification.useful
