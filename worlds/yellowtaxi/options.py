@@ -423,7 +423,7 @@ class BunniesPerRocketPortal(NamedRange):
     -1 will match however many bunnies are in a given level. 0 will make all rocket portals always open.
     """
     display_name = "Bunnies Per Rocket Portal"
-    range_start = 0
+    range_start = -1
     range_end = 3
     default = -1
 
@@ -578,7 +578,7 @@ class PizzasanityCount(Range):
     How many Corrupted Pizza Slice items will be added to the multiworld if Pizzasanity is enabled.
     All of these items will be required in order to complete the Pizza King's Quest.
     """
-    display_name = "Pizzasanity Count"
+    display_name = "Pizzasanity Items"
     range_start = 1
     range_end = 5
     default = 5
