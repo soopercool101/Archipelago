@@ -153,7 +153,9 @@ class YellowTaxiWorld(World):
         self.early_rocket : bool = False
         self.exclude_spike_bunny : bool = False
         self.exclude_top_bunny : bool = False
-        self.hub_bunnies : int = 3
+        self.hub_bunny_locations : int = 3
+        self.hub_bunny_items : int = 0
+        self.level_bunny_items : int = 0
         self.final_portal_cost : int = 0
         self.highest_portal_cost : int = 0
         self.goal_levels : List[str] = ["Bombeach"]
@@ -460,11 +462,11 @@ class YellowTaxiWorld(World):
 
         # Get hub bunny count
         if self.options.extra_demo_collectables:
-            self.hub_bunnies += 2
+            self.hub_bunny_locations += 2
         if self.exclude_spike_bunny:
-            self.hub_bunnies -= 1
+            self.hub_bunny_locations -= 1
         if self.exclude_top_bunny:
-            self.hub_bunnies -= 1
+            self.hub_bunny_locations -= 1
 
         if not self.options.open_grannys_island and self.options.locked_morios_lab:
             self.lab_start = True
@@ -655,6 +657,10 @@ class YellowTaxiWorld(World):
 
         # Start location
         slot_data["lab_start"] = self.lab_start
+
+        # Bunnies per kaizo level (only needed if not default)
+        if self.options.bunnies_per_rocket_portal.value > -1:
+            slot_data["bunnies_per_kaizo_level"] = self.options.bunnies_per_rocket_portal.value
 
         # Hat prices (only needed if randomized)
         if self.options.randomize_hat_prices:

@@ -651,10 +651,17 @@ class RuleFactory:
             return no_laser_rule
         if token.startswith("Bunny-"):
             bunny_level : str = token[len("Bunny-"):]
+            bunny_count : int = self.world.options.bunnies_per_rocket_portal.value
             if bunny_level == "Hub":
-                return Has("Bunny (Morio's Lab)", self.world.hub_bunnies)
+                if bunny_count == -1:
+                    bunny_count = self.world.hub_bunny_locations
+                else: # Hub can have as few as 1 bunny. Ensure that the bunny count doesn't exceed this.
+                    bunny_count = min(self.world.hub_bunny_locations, bunny_count)
+                return Has("Bunny (Morio's Lab)", bunny_count)
             else:
                 adjusted_bunny_level : str = bunny_level
+                if bunny_count == -1:
+                    bunny_count = 3
                 match bunny_level:
                     case "MH":
                         adjusted_bunny_level = "Morio's Home"
@@ -684,7 +691,7 @@ class RuleFactory:
                         adjusted_bunny_level = "Tosla HQ"
                     case "TM":
                         adjusted_bunny_level = "The Moon"
-                return Has(f"Bunny ({adjusted_bunny_level})", 3)
+                return Has(f"Bunny ({adjusted_bunny_level})", bunny_count)
         if token.startswith("X"):
             expert_level = int(token[1:])
             if self.world.using_ut and self.world.options.expert_level < expert_level:

@@ -2,7 +2,7 @@ import random
 from dataclasses import dataclass
 
 from Options import (Choice, OptionGroup, PerGameCommonOptions, Range, Toggle, DefaultOnToggle, DeathLink, FreeText,
-                     StartInventoryPool, TextChoice, OptionSet, OptionError, OptionCounter)
+                     StartInventoryPool, TextChoice, OptionSet, OptionError, OptionCounter, NamedRange)
 from . import data_loader
 from .items import TRAPS
 
@@ -407,14 +407,40 @@ class Bunnysanity(Toggle):
 
     display_name = "Bunnysanity"
 
-class BunnysanityIncludesAllBunnies(DefaultOnToggle):
+class BunnysanityIncludesAllLevelBunnies(DefaultOnToggle):
     """
     Adds Golden Bunny items for all levels, even levels not included in the current seed.
     Has no effect unless Bunnysanity is enabled and Mosk's Rocket is an included level.
     Will remove filler (and gears if needed) from the pool to compensate for the additional Bunny items.
     """
 
-    display_name = "Bunnysanity Includes All Bunnies"
+    display_name = "Bunnysanity Includes All Levels' Bunnies"
+
+
+class BunniesPerRocketPortal(NamedRange):
+    """
+    How many bunnies are needed to access rocket portals (capped at bunnies present in the level if Bunnysanity is off).
+    -1 will match however many bunnies are in a given level. 0 will make all rocket portals always open.
+    """
+    display_name = "Bunnies Per Rocket Portal"
+    range_start = 0
+    range_end = 3
+    default = -1
+
+    special_range_names = {
+        "level bunny count": -1,
+    }
+
+class BunnysanityIncludesExtraBunnies(Toggle):
+    """
+    If enabled, bunnies past the number needed to access a rocket portal will be added to the pool in Bunnysanity,
+    up to the number of bunny locations present in the level.
+
+    If disabled, only the number of bunny items needed to access a rocket portal will be added to the pool.
+
+    Has no effect if Bunnysanity is disabled, Mosk's Rocket is not an included level, or Bunnies Per Rocket Portal is 0.
+    """
+    display_name = "Bunnysanity Includes Extra Bunnies"
 
 class Hatsanity(Choice):
     """
@@ -1328,7 +1354,9 @@ class YellowTaxiOptions(PerGameCommonOptions):
     minimum_hat_price: MinimumHatPrice
     maximum_hat_price: MaximumHatPrice
     bunnysanity: Bunnysanity
-    bunnysanity_includes_all_bunnies: BunnysanityIncludesAllBunnies
+    bunnysanity_includes_all_level_bunnies: BunnysanityIncludesAllLevelBunnies
+    bunnies_per_rocket_portal: BunniesPerRocketPortal
+    bunnysanity_includes_extra_bunnies: BunnysanityIncludesExtraBunnies
     hatsanity: Hatsanity
     hatsanity_filler_hats: HatsanityFillerHats
     checkpointsanity: Checkpointsanity
@@ -1397,7 +1425,7 @@ option_groups = [
             ExtraDemoCollectables,
             TimeTrialGears,
             Bunnysanity,
-            BunnysanityIncludesAllBunnies,
+            BunnysanityIncludesAllLevelBunnies,
             Hatsanity,
             HatsanityFillerHats,
             Checkpointsanity,

@@ -711,11 +711,28 @@ def fix_location_deficit(world: YellowTaxiWorld):
 
     # Bunnysanity can give or take away from deficit, depending on settings
     if world.options.bunnysanity:
+        # Let's first establish how many bunnies are being made per-level
+        if world.options.bunnies_per_rocket_portal == -1 or world.options.bunnysanity_includes_extra_bunnies:
+            # Make the normal amount for the level
+            world.hub_bunny_items = world.hub_bunny_locations
+            world.level_bunny_items = 3
+        else:
+            # Make however many bunnies are needed per options
+            world.hub_bunny_items = min(world.hub_bunny_locations, world.options.bunnies_per_rocket_portal.value)
+            world.level_bunny_items = world.options.bunnies_per_rocket_portal.value
+            # The difference between locations and items for the hub can be taken from deficit
+            location_deficit -= world.hub_bunny_locations - world.hub_bunny_items
+            # If the bunnies per level is less than 3, we can remove the difference from the deficit
+            if world.level_bunny_items < 3:
+                for level in world.included_levels:
+                    if level not in ["Hub", "Mosk's Rocket", "Psycho Taxi"] and not level.endswith("!"):
+                        location_deficit -= 3 - world.level_bunny_items
+
         # Include all bunnies setting will add to deficit for every not-included level, assuming bunnies are made
-        if "Mosk's Rocket" in world.included_levels and world.options.bunnysanity_includes_all_bunnies:
+        if "Mosk's Rocket" in world.included_levels and world.options.bunnysanity_includes_all_level_bunnies:
             for level in data_loader.original_portal_level_order + data_loader.grannys_island_level_order:
                 if level not in world.included_levels:
-                    location_deficit += 3
+                    location_deficit += world.level_bunny_items
 
     # Pizzasanity can remove from the deficit if less than 5 pizza slices are shuffled
     if world.options.pizzasanity and "Pizza Time" in world.included_levels:
