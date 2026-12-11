@@ -64,6 +64,7 @@ class YellowTaxiWorld(World):
         "Move (Baby Steps!)": { "Progressive Jump (Time Attacks)", "Progressive Boost (Time Attacks)" },
         "Move (Getting Gud!)": { "Progressive Jump (Time Attacks)", "Progressive Boost (Time Attacks)" },
         "Move (Pro Tricks!)": { "Progressive Jump (Time Attacks)", "Progressive Boost (Time Attacks)" },
+        "Move (Psycho Taxi)": { "Progressive Jump (Psycho Taxi)", "Progressive Boost (Psycho Taxi)" },
         "Golden Spring": { "Golden Spring Blueprints" },
         "Golden Propeller": { "Golden Propeller Blueprints" },
         "Bunny (Lab Memories)": { "Bunny (Morio's Lab)" },
