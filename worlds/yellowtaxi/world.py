@@ -224,6 +224,8 @@ class YellowTaxiWorld(World):
                     minor_version = value
                 elif key == "build_version":
                     build_version = value
+                elif key == "bunnies_per_kaizo_level":
+                    self.options.bunnies_per_rocket_portal.value = value
 
             if major_version != self.world_version.major or minor_version != self.world_version.minor:
                 raise OptionError("APWorld version (v" +
