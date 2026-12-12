@@ -64,7 +64,7 @@
     "sublevel": "Granny's Island",
     "gears": {
       "Granny's Island - Gear - Underwater Maze": 100013,
-      "Granny's Island - Gear - Escort Morco": 100017,
+      "Granny's Island - Gear - Fare from Morco": 100017,
       "Granny's Island - Gear - Oil Pump": 100003,
       "Granny's Island - Gear - Inside Spin Blocks": 100014
     },
@@ -1296,7 +1296,7 @@
       "Morio's Lab - Pizza Time Portal": ["{PORTAL}Pizza Time", "PortalPizzaTime"]
     },
     "specialrules": {
-      "Morio's Lab - Coin on Second Floor After Pizza Time Portal #3": "X1/FGU"
+      "Morio's Lab - Coin on Second Floor After Pizza Time Portal #3": "X2/FGU"
     }
   },
   "Morio's Lab - Second Floor True Demo Wall": {
@@ -1864,7 +1864,7 @@
       "Morio's Lab - Third Floor Wrenches Middle": "X2/B1 & FGU",
       "Morio's Lab - Third Floor Wrenches Upper": "X2/B1 & FGU",
       "Morio's Lab - Third Floor Gear Wrench": "X2/B1 & FGU",
-      "Morio's Lab - Second Floor Access to Shortcut Pipe": "X1",
+      "Morio's Lab - Second Floor Access to Shortcut Pipe": "X2 | X1+B1",
       "Morio's Lab - Fifth Floor Crash Test Area": "X3+OS+FGU",
       "Morio's Lab - Middle Floors 3 Golden Propellers": "FGU+B1+Spike",
       "Morio's Lab - Inside Morio's Room Jump": "MorioHat+B1",

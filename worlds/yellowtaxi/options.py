@@ -601,6 +601,24 @@ class PizzaTimeFareLocationCount(Range):
     range_end = len(data_loader.faresanity_data["Bombeach"])
     default = 0
 
+class FecalMattersFareLocationCount(Range):
+    """
+    How many non-gear fares in Fecal Matters will be AP locations?
+    """
+    display_name = "Fecal Matters Fare Location Count"
+    range_start = 0
+    range_end = len(data_loader.faresanity_data["Fecal Matters"])
+    default = 0
+
+class FlushedAwayFareLocationCount(Range):
+    """
+    How many non-gear fares in Flushed Away will be AP locations?
+    """
+    display_name = "Flushed Away Fare Location Count"
+    range_start = 0
+    range_end = len(data_loader.faresanity_data["Flushed Away"])
+    default = 0
+
 class MauriziosCityFareLocationCount(Range):
     """
     How many non-gear fares in Maurizio's City will be AP locations?
@@ -1374,6 +1392,8 @@ class YellowTaxiOptions(PerGameCommonOptions):
     pizzasanity_count: PizzasanityCount
     bombeach_fare_location_count: BombeachFareLocationCount
     pizza_time_fare_location_count: PizzaTimeFareLocationCount
+    fecal_matters_fare_location_count: FecalMattersFareLocationCount
+    flushed_away_fare_location_count: FlushedAwayFareLocationCount
     maurizios_city_fare_location_count: MauriziosCityFareLocationCount
     morios_mind_fare_location_count: MoriosMindFareLocationCount
     psycho_taxi_fare_location_count: PsychoTaxiFareLocationCount
@@ -1442,6 +1462,8 @@ option_groups = [
             PizzasanityCount,
             BombeachFareLocationCount,
             PizzaTimeFareLocationCount,
+            FecalMattersFareLocationCount,
+            FlushedAwayFareLocationCount,
             MauriziosCityFareLocationCount,
             MoriosMindFareLocationCount,
             PsychoTaxiFareLocationCount,

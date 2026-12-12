@@ -156,9 +156,10 @@ def create_locations(world: YellowTaxiWorld) -> None:
     # Faresanity
     create_faresanity_locations(world, "Bombeach", world.options.bombeach_fare_location_count.value)
     create_faresanity_locations(world, "Pizza Time", world.options.pizza_time_fare_location_count.value)
+    create_faresanity_locations(world, "Fecal Matters", world.options.fecal_matters_fare_location_count.value)
+    create_faresanity_locations(world, "Flushed Away", world.options.flushed_away_fare_location_count.value)
     create_faresanity_locations(world, "Maurizio's City", world.options.maurizios_city_fare_location_count.value)
     create_faresanity_locations(world, "Morio's Mind", world.options.morios_mind_fare_location_count.value)
-    # TODO: Faresanity for Fecal Matters and Flushed Away
     create_faresanity_locations(world, "Psycho Taxi", world.options.psycho_taxi_fare_location_count.value)
 
     # Add Victory event
@@ -211,6 +212,7 @@ def create_faresanity_locations(world: Union[YellowTaxiWorld | None], level_name
                     world.faresanity_rules[region_name].append(fare_rule)
                 else:
                     world.faresanity_rules[region_name] = [fare_rule]
+                # TODO: Some Flushed Away rules are always false here with subarea rando. Refactor to remove these?
 
         fare_location_data = fare_location_data | fare_location
 

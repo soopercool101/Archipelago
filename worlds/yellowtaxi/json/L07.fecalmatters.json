@@ -76,13 +76,13 @@
     "level": "Fecal Matters",
     "sublevel": "Fecal Matters",
     "gears": {
-      "Fecal Matters - Gear - Escort Bulldog Doggo on Roundabout Hill": 70100008
+      "Fecal Matters - Gear - Fare from Gray Bulldog Doggo on Roundabout Hill": 70100008
     },
     "bunnies": {
       "Fecal Matters - Bunny - Above Roundabout": 70200000
     },
     "specialrules": {
-      "Fecal Matters - Gear - Escort Bulldog Doggo on Roundabout Hill": "{Fecal Matters - Boost or Backflip}"
+      "Fecal Matters - Gear - Fare from Gray Bulldog Doggo on Roundabout Hill": "{Fecal Matters - Boost}"
     }
   },
   "Fecal Matters - Boost or Jump": {
@@ -147,15 +147,15 @@
       "Fecal Matters - Cheese in Tunnel on Ramp Over Main Road": 72100003
     },
     "connections": {
-      "Fecal Matters - Boost or Backflip": "X1/J2/B1"
+      "Fecal Matters - Boost": "X1/B1"
     }
   },
-  "Fecal Matters - Boost or Backflip": {
+  "Fecal Matters - Boost": {
     "level": "Fecal Matters",
     "sublevel": "Fecal Matters",
     "gears": {
       "Fecal Matters - Gear - Center of Village Island": 70100006,
-      "Fecal Matters - Gear - Escort Bulldog Doggo on Village Island": 70100007,
+      "Fecal Matters - Gear - Fare from Gray Bulldog Doggo on Village Island": 70100007,
       "Fecal Matters - Gear - Fire Hydrant on Mountain": 70100004,
       "Fecal Matters - Gear - Talk to Skeletrone": 70100001,
       "Fecal Matters - Gear - House on Top of Mountain": 70100005,
@@ -182,7 +182,10 @@
       "Poop Hat": 70700018
     },
     "connections": {
-      "Fecal Matters - Highest Ground": "J1 | X1+B1"
+      "Fecal Matters - Highest Ground": "X1/J1"
+    },
+    "specialrules": {
+      "Fecal Matters - Gear - Fare from Gray Bulldog Doggo on Village Island": "X1/J2/OS"
     }
   },
   "Fecal Matters - Highest Ground": {

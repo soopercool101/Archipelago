@@ -3,13 +3,13 @@
     "level": "Maurizio's City",
     "sublevel": "Maurizio's City",
     "gears": {
-      "Maurizio's City - Gear - Escort Umarell From Lowest Level": 90100016,
-      "Maurizio's City - Gear - Escort Shaboiardo": 90100014,
-      "Maurizio's City - Gear - Escort Busy Man From Lowest Level": 90100012,
-      "Maurizio's City - Gear - Escort Busy Man From Lower Middle Level": 90100007,
-      "Maurizio's City - Gear - Escort Pietro Parcheggio": 90100009,
-      "Maurizio's City - Gear - Escort Uigliam": 90100017,
-      "Maurizio's City - Gear - Escort Doggo": 90100008
+      "Maurizio's City - Gear - Fare from Umarell From Lowest Level": 90100016,
+      "Maurizio's City - Gear - Fare from Shaboiardo": 90100014,
+      "Maurizio's City - Gear - Fare from Busy Man on Lowest Level": 90100012,
+      "Maurizio's City - Gear - Fare from Busy Man From Lower Middle Level": 90100007,
+      "Maurizio's City - Gear - Fare from Pietro Parcheggio": 90100009,
+      "Maurizio's City - Gear - Fare from Uigliam": 90100017,
+      "Maurizio's City - Gear - Fare from Doggo": 90100008
     },
     "safes": {
       "Maurizio's City - Safe on Cliff Off of Upper Middle Level": 90300123
@@ -367,7 +367,7 @@
     "connections": {
       "Maurizio's City - Floating Orange Blocks With Bunny": "NOS+B2+J2 | X1+B2 & X2/J1 | X3+B1",
       "Maurizio's City - Floating Orange Blocks With Coins (Closer Coins)": "X2+J1",
-      "Maurizio's City - Floating Orange Blocks With Coins (Further Coins)": "X1/NOS/OS & B1 | X1+OS+J1",
+      "Maurizio's City - Floating Orange Blocks With Coins (Further Coins)": "X1/NOS/OS & B1 | X2+OS+J1",
       "Maurizio's City - Maurizio's Building Lower Ledge": "B1 | X1+J1"
     },
     "specialrules": {

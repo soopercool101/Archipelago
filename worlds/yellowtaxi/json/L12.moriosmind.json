@@ -264,7 +264,7 @@
       "Morio's Mind - Coin on Path Left of Start #32": 120300222
     },
     "connections": {
-      "Morio's Mind - Left Path Highest Ground": "B2 & X1/J1 | X1+B1 & X3/J1",
+      "Morio's Mind - Left Path Highest Ground": "B2 & X1/J1 | X1+B1 & X3/J1 & X2/NoLasers",
       "Morio's Mind - Left Path": ""
     }
   },
@@ -272,7 +272,8 @@
     "level": "Morio's Mind",
     "sublevel": "Morio's Mind",
     "gears": {
-      "Morio's Mind - Gear - High Path Left of Start": 120100004
+      "Morio's Mind - Gear - High Path Left of Start": 120100004,
+      "Morio's Mind - Gear - On House Above Left Path": 120100003
     },
     "coins": {
       "Morio's Mind - Coin on High Path Left of Start #1": 120300293,
@@ -283,6 +284,9 @@
       "Morio's Mind - Coin on High Path Left of Start #6": 120300288,
       "Morio's Mind - Coin on High Path Left of Start #7": 120300287,
       "Morio's Mind - Coin on High Path Left of Start #8": 120300286
+    },
+    "specialrules": {
+      "Morio's Mind - Gear - On House Above Left Path": "B2 | X2+B1+J1 & X3/NoLasers"
     }
   },
   "Morio's Mind - Left Path": {
@@ -389,8 +393,7 @@
     "level": "Morio's Mind",
     "sublevel": "Morio's Mind",
     "gears": {
-      "Morio's Mind - Gear - Cloud House Platform Above Right Path": 120100002,
-      "Morio's Mind - Gear - On House Above Right Path": 120100003
+      "Morio's Mind - Gear - Cloud House Platform Above Right Path": 120100002
     },
     "coins": {
       "Morio's Mind - Coin on Cloud House Platform Above Right Path #1": 120300276,
@@ -401,9 +404,6 @@
       "Morio's Mind - Coin on Cloud House Platform Above Right Path #6": 120300282,
       "Morio's Mind - Coin on Cloud House Platform Above Right Path #7": 120300281,
       "Morio's Mind - Coin on Cloud House Platform Above Right Path #8": 120300280
-    },
-    "specialrules": {
-      "Morio's Mind - Gear - On House Above Right Path": "B2 | X2+B1+J1 & X3/NoLasers"
     }
   },
   "Morio's Mind - Outside Dreaming Entrance": {

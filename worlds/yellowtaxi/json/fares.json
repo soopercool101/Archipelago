@@ -60,6 +60,63 @@
       "ID": 21500010
     }
   },
+  "Fecal Matters": {
+    "Dachshund Doggo Left of Starting Roundabout": {
+      "ID": 71500004
+    },
+    "Brown Bulldog Doggo Near Cul-de-sac": {
+      "ID": 71500006
+    },
+    "Corgi Doggo in Front of Starting Roundabout": {
+      "ID": 71500003,
+      "Rule": "{Fecal Matters - Boost}"
+    },
+    "Poodle Doggo Right of Starting Roundabout": {
+      "ID": 71500005,
+      "Rule": "{Fecal Matters - Boost}"
+    },
+    "Poodle Doggo on Mountain": {
+      "ID": 71500009,
+      "Region": "Fecal Matters - Boost"
+    },
+    "Brown Bulldog Doggo on Mountain": {
+      "ID": 71500007,
+      "Region": "Fecal Matters - Boost"
+    },
+    "Brown Bulldog Doggo on Village Island": {
+      "ID": 71500008,
+      "Region": "Fecal Matters - Boost"
+    }
+  },
+  "Flushed Away": {
+    "Skeletrone Near Bunny Waterfall Left of Checkpoint Area": {
+      "ID": 81500000
+    },
+    "Skeletrone Before Dance Party": {
+      "ID": 81500001,
+      "Region": "Flushed Away - Checkpoint Area",
+      "Rule": "X1/B1/J1"
+    },
+    "Skeletrone After Left Sewage Path After Dance Party" : {
+      "ID": 81500002,
+      "Region": "Flushed Away - Checkpoint Area",
+      "Rule": "NSAR | B1 & X1/J1 | X1+J1"
+    },
+    "Skeletrone After Sewage Ramps": {
+      "ID": 81500004,
+      "Region": "Flushed Away - After Sewage Ramps"
+    },
+    "Skeletrone Between Waterfalls in Central Drain": {
+      "ID": 81500005,
+      "Region": "Flushed Away - Central Drain",
+      "Rule": "NSAR+J1 | X1+NSAR+J1 | SAR+X1+B2+J1"
+    },
+    "Skeletrone Near Skeleton Shack Stairway in Central Drain": {
+      "ID": 81500006,
+      "Region": "Flushed Away - Central Drain",
+      "Rule": "NSAR+J1 | X1+NSAR+J1 | SAR+X1+B2+J1"
+    }
+  },
   "Maurizio's City": {
     "Cesira Near Start": {
       "ID": 91500104
