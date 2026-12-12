@@ -226,7 +226,7 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Morio's Password": ItemClassification.progression,
     "Time Attack Remote": ItemClassification.progression,
     "Progressive Time Attack Remote": ItemClassification.progression,
-    "Corrupted Pizza Slice": ItemClassification.progression,
+    "Corrupted Pizza Slice": ItemClassification.progression_deprioritized_skip_balancing,
     "Michele": ItemClassification.useful,
 
     # Universal Tracker Only
@@ -360,6 +360,13 @@ def create_item_with_correct_classification(world: YellowTaxiWorld, name: str) -
         classification = ItemClassification.trap
     elif "Jump (" in name or "Boost (" in name:
         classification = ItemClassification.progression | ItemClassification.useful
+    elif name.startswith("Bunny") and (world.options.bunnies_per_rocket_portal == 1 and
+                                       not world.options.bunnysanity_includes_extra_bunnies):
+        # If each bunny unlocks a level, no need to deprioritize. These are actually quite good then.
+        classification = ItemClassification.progression
+    elif name == "Corrupted Pizza Slice" and world.options.pizzasanity_count == 1:
+        # If only one pizza slice is needed for pizza king, make it full progression rather than deprio skip balancing
+        classification = ItemClassification.progression
     elif name in DEFAULT_ITEM_CLASSIFICATIONS:
         classification = DEFAULT_ITEM_CLASSIFICATIONS[name]
     else:
