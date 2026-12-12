@@ -1482,6 +1482,8 @@ option_groups = [
             FecalMattersUnlockCondition,
             FlushedAwayUnlockCondition,
             MoskRocketUnlockCondition,
+            BunniesPerRocketPortal,
+            BunnysanityIncludesExtraBunnies,
             ShuffleGelaToni,
             ShufflePizzaKing,
             ShuffleOrangeSwitch,
