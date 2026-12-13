@@ -531,7 +531,7 @@
     "sublevel": "Flipper",
     "gears": {
       "Flipper - Gear - Under Ledge at Start": 40100009,
-      "Flipper - Gear - Falling From Start": 40100010
+      "Flipper - Gear - Falling from Start": 40100010
     },
     "coinbags": {
       "Flipper - Coin Bag on Ledge at Start #1": 40300462,

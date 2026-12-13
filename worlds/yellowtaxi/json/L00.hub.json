@@ -75,7 +75,7 @@
     "chests": {
       "Granny's Island - Chest in UFO Crash Site": 300236,
       "Granny's Island - Chest by Poop House": 300160,
-      "Granny's Island - Chest Across From Pizza Oven": 300268,
+      "Granny's Island - Chest Across from Pizza Oven": 300268,
       "Granny's Island - Chest on City Tree": 300577,
       "Granny's Island - Chest in UFO Crash Site Near City": 300115
     },
@@ -205,15 +205,15 @@
       "Granny's Island - Coin on Roofs Near Hat World #7": 300376,
       "Granny's Island - Coin on Roofs Near Hat World #8": 300377,
       "Granny's Island - Coin Above Law Firm": 300312,
-      "Granny's Island - Coin Across From Pizza Oven #1": 300171,
-      "Granny's Island - Coin Across From Pizza Oven #2": 300251,
-      "Granny's Island - Coin Across From Pizza Oven #3": 300261,
-      "Granny's Island - Coin Across From Pizza Oven #4": 300262,
-      "Granny's Island - Coin Across From Pizza Oven #5": 300263,
-      "Granny's Island - Coin Across From Pizza Oven #6": 300264,
-      "Granny's Island - Coin Across From Pizza Oven #7": 300265,
-      "Granny's Island - Coin Across From Pizza Oven #8": 300266,
-      "Granny's Island - Coin Across From Pizza Oven #9": 300267,
+      "Granny's Island - Coin Across from Pizza Oven #1": 300171,
+      "Granny's Island - Coin Across from Pizza Oven #2": 300251,
+      "Granny's Island - Coin Across from Pizza Oven #3": 300261,
+      "Granny's Island - Coin Across from Pizza Oven #4": 300262,
+      "Granny's Island - Coin Across from Pizza Oven #5": 300263,
+      "Granny's Island - Coin Across from Pizza Oven #6": 300264,
+      "Granny's Island - Coin Across from Pizza Oven #7": 300265,
+      "Granny's Island - Coin Across from Pizza Oven #8": 300266,
+      "Granny's Island - Coin Across from Pizza Oven #9": 300267,
       "Granny's Island - Coin on Beach Near Cabins #1": 300209,
       "Granny's Island - Coin on Beach Near Cabins #2": 300208,
       "Granny's Island - Coin on Beach Near Cabins #3": 300212,
@@ -1340,7 +1340,7 @@
       "Morio's Lab - Third Floor": "X2/J1/B1"
     }
   },
-  "Morio's Lab - Second Floor Falling From Shortcut Pipe": {
+  "Morio's Lab - Second Floor Falling from Shortcut Pipe": {
     "level": "Hub",
     "sublevel": "Morio's Lab",
     "connections": {
@@ -1671,7 +1671,7 @@
       "Morio's Lab - Fifth Floor Ruined Observatory Area": "Password"
     },
     "subwarps": {
-      "Morio's Lab - Fifth Floor Shortcut Pipe": ["Morio's Lab - Second Floor Falling From Shortcut Pipe", ""]
+      "Morio's Lab - Fifth Floor Shortcut Pipe": ["Morio's Lab - Second Floor Falling from Shortcut Pipe", ""]
     }
   },
   "Morio's Lab - Ledge Above Ruined Observatory Portal": {
@@ -1786,7 +1786,7 @@
     "level": "Hub",
     "sublevel": "Morio's Lab",
     "bunnies": {
-      "Morio's Lab - Bunny - Shortcut From Final Floor": 200002
+      "Morio's Lab - Bunny - Shortcut from Final Floor": 200002
     },
     "connections": {
       "Morio's Lab - Final Floor": "",
@@ -1798,11 +1798,11 @@
     "level": "Hub",
     "sublevel": "Morio's Lab",
     "coins": {
-      "Morio's Lab - Coin in Shortcut From Final Floor #1": 300845,
-      "Morio's Lab - Coin in Shortcut From Final Floor #2": 300846,
-      "Morio's Lab - Coin in Shortcut From Final Floor #3": 300847,
-      "Morio's Lab - Coin in Shortcut From Final Floor #4": 300848,
-      "Morio's Lab - Coin in Shortcut From Final Floor #5": 300849
+      "Morio's Lab - Coin in Shortcut from Final Floor #1": 300845,
+      "Morio's Lab - Coin in Shortcut from Final Floor #2": 300846,
+      "Morio's Lab - Coin in Shortcut from Final Floor #3": 300847,
+      "Morio's Lab - Coin in Shortcut from Final Floor #4": 300848,
+      "Morio's Lab - Coin in Shortcut from Final Floor #5": 300849
     },
     "connections": {
       "Morio's Lab - Final Floor Bunny Shortcut Upper": "X3+J1",

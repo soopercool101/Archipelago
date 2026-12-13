@@ -6,24 +6,24 @@
       "Flushed Away - Bunny - Above the Sewer Creatures": 80200000
     },
     "coins": {
-      "Flushed Away - Coin in Sewage Stream From Starting Area #1": 80300382,
-      "Flushed Away - Coin in Sewage Stream From Starting Area #2": 80300381,
-      "Flushed Away - Coin in Sewage Stream From Starting Area #3": 80300379,
-      "Flushed Away - Coin in Sewage Stream From Starting Area #4": 80300378,
-      "Flushed Away - Coin in Sewage Stream From Starting Area #5": 80300377,
-      "Flushed Away - Coin in Sewage Stream From Starting Area #6": 80300376,
-      "Flushed Away - Coin in Sewage Stream From Starting Area #7": 80300375,
-      "Flushed Away - Coin in Sewage Stream From Starting Area #8": 80300374,
-      "Flushed Away - Coin in Sewage Stream From Starting Area #9": 80300373,
-      "Flushed Away - Coin in Sewage Stream From Starting Area #10": 80300372,
-      "Flushed Away - Coin in Sewage Stream From Starting Area #11": 80300364,
-      "Flushed Away - Coin in Sewage Stream From Starting Area #12": 80300365,
-      "Flushed Away - Coin in Sewage Stream From Starting Area #13": 80300366,
-      "Flushed Away - Coin in Sewage Stream From Starting Area #14": 80300367,
-      "Flushed Away - Coin in Sewage Stream From Starting Area #15": 80300368,
-      "Flushed Away - Coin in Sewage Stream From Starting Area #16": 80300369,
-      "Flushed Away - Coin in Sewage Stream From Starting Area #17": 80300370,
-      "Flushed Away - Coin in Sewage Stream From Starting Area #18": 80300371,
+      "Flushed Away - Coin in Sewage Stream from Starting Area #1": 80300382,
+      "Flushed Away - Coin in Sewage Stream from Starting Area #2": 80300381,
+      "Flushed Away - Coin in Sewage Stream from Starting Area #3": 80300379,
+      "Flushed Away - Coin in Sewage Stream from Starting Area #4": 80300378,
+      "Flushed Away - Coin in Sewage Stream from Starting Area #5": 80300377,
+      "Flushed Away - Coin in Sewage Stream from Starting Area #6": 80300376,
+      "Flushed Away - Coin in Sewage Stream from Starting Area #7": 80300375,
+      "Flushed Away - Coin in Sewage Stream from Starting Area #8": 80300374,
+      "Flushed Away - Coin in Sewage Stream from Starting Area #9": 80300373,
+      "Flushed Away - Coin in Sewage Stream from Starting Area #10": 80300372,
+      "Flushed Away - Coin in Sewage Stream from Starting Area #11": 80300364,
+      "Flushed Away - Coin in Sewage Stream from Starting Area #12": 80300365,
+      "Flushed Away - Coin in Sewage Stream from Starting Area #13": 80300366,
+      "Flushed Away - Coin in Sewage Stream from Starting Area #14": 80300367,
+      "Flushed Away - Coin in Sewage Stream from Starting Area #15": 80300368,
+      "Flushed Away - Coin in Sewage Stream from Starting Area #16": 80300369,
+      "Flushed Away - Coin in Sewage Stream from Starting Area #17": 80300370,
+      "Flushed Away - Coin in Sewage Stream from Starting Area #18": 80300371,
       "Flushed Away - Coin in Sewage Stream Left of Creature Triangle #1": 80300354,
       "Flushed Away - Coin in Sewage Stream Left of Creature Triangle #2": 80300356,
       "Flushed Away - Coin in Sewage Stream Left of Creature Triangle #3": 80300358,
@@ -461,19 +461,19 @@
       "Flushed Away - Coin Below Sewage Ramps #33": 80300031
     },
     "connections": {
-      "Flushed Away - Sewage Path From Ramp Room to Central Drain": "",
+      "Flushed Away - Sewage Path from Ramp Room to Central Drain": "",
       "Flushed Away - Out-of-Bounds (EXPERTS ONLY)": "X3+B1+J1"
     }
   },
-  "Flushed Away - Sewage Path From Ramp Room to Central Drain": {
+  "Flushed Away - Sewage Path from Ramp Room to Central Drain": {
     "level": "Flushed Away",
     "sublevel": "Flushed Away",
     "coins": {
-      "Flushed Away - Coin in Sewage Path From Ramp Room to Central Drain #1": 80300000,
-      "Flushed Away - Coin in Sewage Path From Ramp Room to Central Drain #2": 80300001,
-      "Flushed Away - Coin in Sewage Path From Ramp Room to Central Drain #3": 80300002,
-      "Flushed Away - Coin in Sewage Path From Ramp Room to Central Drain #4": 80300003,
-      "Flushed Away - Coin in Sewage Path From Ramp Room to Central Drain #5": 80300004
+      "Flushed Away - Coin in Sewage Path from Ramp Room to Central Drain #1": 80300000,
+      "Flushed Away - Coin in Sewage Path from Ramp Room to Central Drain #2": 80300001,
+      "Flushed Away - Coin in Sewage Path from Ramp Room to Central Drain #3": 80300002,
+      "Flushed Away - Coin in Sewage Path from Ramp Room to Central Drain #4": 80300003,
+      "Flushed Away - Coin in Sewage Path from Ramp Room to Central Drain #5": 80300004
     },
     "connections": {
       "Flushed Away - Below Sewage Jumps": "X1 & B1/J1",

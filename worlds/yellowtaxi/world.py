@@ -363,7 +363,7 @@ class YellowTaxiWorld(World):
                     # Assume that expert 0 will not be using the shortcut pipe (plus it's useless until entrance rando)
                     # Additionally, expert 0 will never have GP inside lab
                     self.excluded_regions += [
-                        "Morio's Lab - Second Floor Falling From Shortcut Pipe",
+                        "Morio's Lab - Second Floor Falling from Shortcut Pipe",
                         "Morio's Lab - Second Floor Access to Shortcut Pipe",
                         "Morio's Lab - Fifth Floor Inside Shortcut Pipe",
                         "Morio's Lab - Middle Floors 3 Golden Propellers",
