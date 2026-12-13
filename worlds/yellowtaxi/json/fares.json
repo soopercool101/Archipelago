@@ -109,12 +109,12 @@
     "Skeletrone Between Waterfalls in Central Drain": {
       "ID": 81500005,
       "Region": "Flushed Away - Central Drain",
-      "Rule": "NSAR+J1 | X1+NSAR+J1 | SAR+X1+B2+J1"
+      "Rule": "NSAR+J1 | X1+NSAR+B1 | SAR+X1+B2+J1"
     },
     "Skeletrone Near Skeleton Shack Stairway in Central Drain": {
       "ID": 81500006,
       "Region": "Flushed Away - Central Drain",
-      "Rule": "NSAR+J1 | X1+NSAR+J1 | SAR+X1+B2+J1"
+      "Rule": "NSAR+J1 | X1+NSAR+B1 | SAR+X1+B2+J1"
     }
   },
   "Maurizio's City": {
