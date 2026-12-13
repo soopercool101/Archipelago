@@ -692,6 +692,13 @@ class RuleFactory:
                     case "TM":
                         adjusted_bunny_level = "The Moon"
                 return Has(f"Bunny ({adjusted_bunny_level})", bunny_count)
+        if token.startswith("X-"):
+            # This represents logic that gets superseded on a given expert level
+            # IE: A boost 2 rule when expert 1 needs only boost 1
+            expert_level = int(token[2:])
+            if self.world.options.expert_level >= expert_level:
+                return False_()
+            return True_()
         if token.startswith("X"):
             expert_level = int(token[1:])
             if self.world.using_ut and self.world.options.expert_level < expert_level:
