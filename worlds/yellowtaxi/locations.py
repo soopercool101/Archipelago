@@ -230,6 +230,8 @@ def create_hat_events(world: YellowTaxiWorld, region: Region, subarea_name: str,
             region.add_event(event_name, hat, location_type=YellowTaxiLocation, item_type=items.YellowTaxiItem)
             world.hat_locations += [event_name]
         if world.options.randomize_hat_prices:
+            if world.options.keep_free_hats_free and data_loader.hat_prices[hat] == 0:
+                continue
             world.unique_hats.add(hat_id)
             if world.options.sort_randomized_prices_by_sphere:
                 create_reach_hat_event(world, region, subarea_name, hat, hat_id)
@@ -274,6 +276,8 @@ def get_hat_locations(world: Union[YellowTaxiWorld | None], region: Union[Region
             true_id = (hat_id % 1_00_00000) + 99_00_00000
             loc_name = f"Purchase {hat}"
             if world is not None and region is not None and world.options.randomize_hat_prices:
+                if world.options.keep_free_hats_free and data_loader.hat_prices[hat] == 0:
+                    continue
                 world.unique_hats.add(true_id)
                 if world.options.sort_randomized_prices_by_sphere:
                     create_reach_hat_event(world, region, subarea, hat, true_id)
@@ -299,6 +303,8 @@ def get_hat_locations(world: Union[YellowTaxiWorld | None], region: Union[Region
             if world is not None:
                 world.hat_locations += [loc_name]
                 if region is not None and world.options.randomize_hat_prices:
+                    if world.options.keep_free_hats_free and data_loader.hat_prices[hat] == 0:
+                        continue
                     world.unique_hats.add(hat_id)
                     if world.options.sort_randomized_prices_by_sphere:
                         create_reach_hat_event(world, region, subarea, hat, hat_id)

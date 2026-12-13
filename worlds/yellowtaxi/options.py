@@ -369,6 +369,14 @@ class RandomizeHatPrices(Toggle):
     """
     display_name = "Randomize Hat Prices"
 
+class KeepFreeHatsFree(DefaultOnToggle):
+    """
+    If true, hats that are free in vanilla will stay free regardless of price randomization.
+
+    Many free hats are in difficult-to-reach places, this lowers the likelihood of having to backtrack to them.
+    """
+    display_name = "Keep Free Hats Free"
+
 class SortRandomizedPricesBySphere(Toggle):
     """
     When enabled, randomized hat prices will be sorted lowest -> highest on a sphere-by-sphere basis.
@@ -1368,6 +1376,7 @@ class YellowTaxiOptions(PerGameCommonOptions):
     demo_portal_mode: DemoPortalMode
     hat_world_membership: HatWorldMembership
     randomize_hat_prices: RandomizeHatPrices
+    keep_free_hats_free: KeepFreeHatsFree
     sort_randomized_prices_by_sphere: SortRandomizedPricesBySphere
     minimum_hat_price: MinimumHatPrice
     maximum_hat_price: MaximumHatPrice
@@ -1492,6 +1501,7 @@ option_groups = [
             DemoPortalMode,
             HatWorldMembership,
             RandomizeHatPrices,
+            KeepFreeHatsFree,
             SortRandomizedPricesBySphere,
             MinimumHatPrice,
             MaximumHatPrice,
