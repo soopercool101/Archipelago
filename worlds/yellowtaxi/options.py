@@ -1077,6 +1077,8 @@ class GlitchedTaxiSkinColor(TextChoice):
     option_vanilla_orange = "vanilla_orange"
     option_time_attack_green = "time_attack_green"
     #option_time_attack_gold = "time_attack_gold" # Too similar to vanilla to be listed. Can still be inputted though.
+    option_random_every_load = "random_every_load"
+    option_random_every_flip = "random_every_flip"
     option_red = "red"
     option_cyan = "cyan"
     option_blue = "blue"
@@ -1108,8 +1110,15 @@ class GlitchedTaxiSkinColor(TextChoice):
         # https://docs.unity3d.com/2020.3/Documentation/ScriptReference/ColorUtility.TryParseHtmlString.html
         if text.lower() in ["red", "cyan", "blue", "darkblue", "lightblue", "purple", "yellow", "lime", "fuchsia",
                             "white", "silver", "grey", "black", "orange", "brown", "maroon", "green", "olive", "navy",
-                            "teal", "aqua", "magenta", "vanilla_orange", "time_attack_green", "time_attack_gold"]:
+                            "teal", "aqua", "magenta", "vanilla_orange", "time_attack_green", "time_attack_gold",
+                            "random_every_load", "random_every_flip"]:
             return cls(text.lower())
+        # Allow aliasing for "random every load"
+        if text.lower() in ["random every load", "random per load", "random_per_load"]:
+            return cls("random_every_load")
+        # Allow aliasing "random per flip" to the version with underscores
+        if text.lower() in ["random every flip", "random per flip", "random_per_flip"]:
+            return cls("random_every_flip")
         # Interpret "random" as a completely random hex code
         if text.lower() == "random":
             return cls(f"#{random.randbytes(3).hex().upper()}")
@@ -1186,7 +1195,7 @@ class StandardGearColor(TextChoice):
             return cls(text.lower())
         # Allow aliasing "random per gear" to the version with underscores
         if text.lower() == "random per gear":
-            return "random_per_gear"
+            return cls("random_per_gear")
         # Interpret "random" as a completely random hex code
         if text.lower() == "random":
             return cls(f"#{random.randbytes(3).hex().upper()}")
@@ -1246,7 +1255,7 @@ class TimeAttackGearColor(TextChoice):
             return cls(text.lower())
         # Allow aliasing "random per gear" to the version with underscores
         if text.lower() == "random per gear":
-            return "random_per_gear"
+            return cls("random_per_gear")
         # Interpret "random" as a completely random hex code
         if text.lower() == "random":
             return cls(f"#{random.randbytes(3).hex().upper()}")
