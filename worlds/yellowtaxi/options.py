@@ -1113,10 +1113,10 @@ class GlitchedTaxiSkinColor(TextChoice):
                             "teal", "aqua", "magenta", "vanilla_orange", "time_attack_green", "time_attack_gold",
                             "random_every_load", "random_every_flip"]:
             return cls(text.lower())
-        # Allow aliasing for "random every load"
+        # Aliases for "random_every_load"
         if text.lower() in ["random every load", "random per load", "random_per_load"]:
             return cls("random_every_load")
-        # Allow aliasing "random per flip" to the version with underscores
+        # Aliases for "random_every_flip"
         if text.lower() in ["random every flip", "random per flip", "random_per_flip"]:
             return cls("random_every_flip")
         # Interpret "random" as a completely random hex code

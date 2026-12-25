@@ -1,0 +1,868 @@
+{
+  "Observing - Starting Area": {
+    "level": "Ruined Observatory",
+    "sublevel": "Observing",
+    "chests": {
+      "Observing - Chest on Lone Tower Near Start": 130300289,
+      "Observing - Chest on Small Tower Left of Entrance": 130300162
+    },
+    "coins": {
+      "Observing - Coin on First Bridge from Start #1": 130300011,
+      "Observing - Coin on First Bridge from Start #2": 130300012,
+      "Observing - Coin on First Bridge from Start #3": 130300013,
+      "Observing - Coin on First Bridge from Start #4": 130300014,
+      "Observing - Coin on First Bridge from Start #5": 130300015,
+      "Observing - Coin on First Bridge from Start #6": 130300016,
+      "Observing - Coin on First Bridge from Start #7": 130300017,
+      "Observing - Coin on First Bridge from Start #8": 130300018,
+      "Observing - Coin on First Bridge from Start #9": 130300019,
+      "Observing - Coin on First Bridge from Start #10": 130300020,
+      "Observing - Coin on Second Bridge from Start #1": 130300021,
+      "Observing - Coin on Second Bridge from Start #2": 130300022,
+      "Observing - Coin on Second Bridge from Start #3": 130300023,
+      "Observing - Coin on Second Bridge from Start #4": 130300024,
+      "Observing - Coin on Second Bridge from Start #5": 130300025,
+      "Observing - Coin on Second Bridge from Start #6": 130300026,
+      "Observing - Coin on Second Bridge from Start #7": 130300027,
+      "Observing - Coin on Second Bridge from Start #8": 130300028,
+      "Observing - Coin on Second Bridge from Start #9": 130300029,
+      "Observing - Coin on Second Bridge from Start #10": 130300030
+    },
+    "checkpoints": {
+      "Observing - Checkpoint Under Arch Near Start": 130900335
+    },
+    "cheeses": {
+      "Observing - Cheese Near Arch Near Start": 132100002
+    },
+    "connections": {
+      "Observing - Entry Archway": "GP/B1/J1",
+      "Observing - Low Walls": "GP/B1/J1",
+      "Observing - Wall Section Nearest Rocky Cliff Area": "GP"
+    },
+    "specialrules": {
+      "Observing - Chest on Lone Tower Near Start": "B1 & X2/GP/J1 | GP+J2",
+      "Observing - Chest on Small Tower Left of Entrance": "X1 & J1/B1 | GP | X-1+J2"
+    }
+  },
+  "Observing - Entry Archway": {
+    "level": "Ruined Observatory",
+    "sublevel": "Observing",
+    "bunnies": {
+      "Observing - Bunny - Entry Archway": 130200000
+    },
+    "coinbags": {
+      "Observing - Coin Bag on Entry Archway #1": 130300139,
+      "Observing - Coin Bag on Entry Archway #2": 130300137
+    },
+    "coins": {
+      "Observing - Coin on Entry Archway #1": 130300136,
+      "Observing - Coin on Entry Archway #2": 130300135,
+      "Observing - Coin on Entry Archway #3": 130300134,
+      "Observing - Coin on Entry Archway #4": 130300142,
+      "Observing - Coin on Entry Archway #5": 130300141,
+      "Observing - Coin on Entry Archway #6": 130300140
+    },
+    "connections": {
+      "Observing - Wall Towers": "X1+B1"
+    }
+  },
+  "Observing - Low Walls": {
+    "level": "Ruined Observatory",
+    "sublevel": "Observing",
+    "gears": {
+      "Observing - Gear": 130100000
+    },
+    "coinbags": {
+      "Observing - Coin Bag on Higher Pillar Outside Walls": 130300093
+    },
+    "coins": {
+      "Observing - Coin on Lower Pillar Outside Walls #1": 130300075,
+      "Observing - Coin on Lower Pillar Outside Walls #2": 130300078,
+      "Observing - Coin on Lower Pillar Outside Walls #3": 130300077,
+      "Observing - Coin on Lower Pillar Outside Walls #4": 130300076,
+      "Observing - Coin on Lower Pillar Outside Walls #5": 130300079,
+      "Observing - Coin on Higher Pillar Outside Walls #1": 130300091,
+      "Observing - Coin on Higher Pillar Outside Walls #2": 130300094,
+      "Observing - Coin on Higher Pillar Outside Walls #3": 130300092,
+      "Observing - Coin on Higher Pillar Outside Walls #4": 130300095,
+      "Observing - Coin Near Gear on Wall #1": 130300149,
+      "Observing - Coin Near Gear on Wall #2": 130300148,
+      "Observing - Coin Near Gear on Wall #3": 130300147,
+      "Observing - Coin Near Gear on Wall #4": 130300145,
+      "Observing - Coin Near Gear on Wall #5": 130300144,
+      "Observing - Coin Near Gear on Wall #6": 130300143,
+      "Observing - Coin on First Wall Segment Right of Gear #1": 130300150,
+      "Observing - Coin on First Wall Segment Right of Gear #2": 130300152,
+      "Observing - Coin on First Wall Segment Right of Gear #3": 130300154,
+      "Observing - Coin on First Wall Segment Right of Gear #4": 130300156,
+      "Observing - Coin on First Wall Segment Right of Gear #5": 130300158,
+      "Observing - Coin on First Wall Segment Right of Gear #6": 130300160,
+      "Observing - Coin on First Wall Segment Left of Gear #1": 130300151,
+      "Observing - Coin on First Wall Segment Left of Gear #2": 130300153,
+      "Observing - Coin on First Wall Segment Left of Gear #3": 130300155,
+      "Observing - Coin on First Wall Segment Left of Gear #4": 130300157,
+      "Observing - Coin on First Wall Segment Left of Gear #5": 130300159,
+      "Observing - Coin on First Wall Segment Left of Gear #6": 130300161,
+      "Observing - Coin on Second Wall Segment Left of Gear #1": 130300164,
+      "Observing - Coin on Second Wall Segment Left of Gear #2": 130300166,
+      "Observing - Coin on Second Wall Segment Left of Gear #3": 130300168,
+      "Observing - Coin on Second Wall Segment Left of Gear #4": 130300170
+    },
+    "connections": {
+      "Observing - Starting Area": "SAR",
+      "Observing - Inside the Walls": "",
+      "Observing - Wall Section Nearest Rocky Cliff Area": "J1",
+      "Observing - Rear Wall Section Near Ocean": "J1",
+      "Observing - Awkwardly Positioned Walls": "J1",
+      "Observing - Wall Towers": "J1 & X1/GP | J2"
+    }
+  },
+  "Observing - Wall Section Nearest Rocky Cliff Area": {
+    "level": "Ruined Observatory",
+    "sublevel": "Observing",
+    "coins": {
+      "Observing - Coin on Wall Section Nearest Rocky Cliff Area #1": 130300173,
+      "Observing - Coin on Wall Section Nearest Rocky Cliff Area #2": 130300175,
+      "Observing - Coin on Wall Section Nearest Rocky Cliff Area #3": 130300177,
+      "Observing - Coin on Wall Section Nearest Rocky Cliff Area #4": 130300179,
+      "Observing - Coin on Wall Section Nearest Rocky Cliff Area #5": 130300181,
+      "Observing - Coin on Wall Section Nearest Rocky Cliff Area #6": 130300183,
+      "Observing - Coin on Wall Section Nearest Rocky Cliff Area #7": 130300185,
+      "Observing - Coin on Wall Section Nearest Rocky Cliff Area #8": 130300187,
+      "Observing - Coin on Wall Section Nearest Rocky Cliff Area #9": 130300189,
+      "Observing - Coin on Wall Section Nearest Rocky Cliff Area #10": 130300191,
+      "Observing - Coin on Wall Section Nearest Rocky Cliff Area #11": 130300193
+    },
+    "connections": {
+      "Observing - Inside the Walls": "",
+      "Observing - Starting Area": "SAR"
+    }
+  },
+  "Observing - Rear Wall Section Near Ocean": {
+    "level": "Ruined Observatory",
+    "sublevel": "Observing",
+    "coins": {
+      "Observing - Coin on Left Rear Wall Section Near Ocean #1": 130300204,
+      "Observing - Coin on Left Rear Wall Section Near Ocean #2": 130300205,
+      "Observing - Coin on Left Rear Wall Section Near Ocean #3": 130300206,
+      "Observing - Coin on Left Rear Wall Section Near Ocean #4": 130300207,
+      "Observing - Coin on Left Rear Wall Section Near Ocean #5": 130300208,
+      "Observing - Coin on Left Rear Wall Section Near Ocean #6": 130300209,
+      "Observing - Coin on Left Rear Wall Section Near Ocean #7": 130300210,
+      "Observing - Coin on Left Rear Wall Section Near Ocean #8": 130300211,
+      "Observing - Coin on Left Rear Wall Section Near Ocean #9": 130300212,
+      "Observing - Coin on Left Rear Wall Section Near Ocean #10": 130300213,
+      "Observing - Coin on Left Rear Wall Section Near Ocean #11": 130300214,
+      "Observing - Coin on Left Rear Wall Section Near Ocean #12": 130300215
+    }
+  },
+  "Observing - Awkwardly Positioned Walls": {
+    "level": "Ruined Observatory",
+    "sublevel": "Observing",
+    "coins": {
+      "Observing - Coin on Left Wall by Ocean #1": 130300172,
+      "Observing - Coin on Left Wall by Ocean #2": 130300174,
+      "Observing - Coin on Left Wall by Ocean #3": 130300176,
+      "Observing - Coin on Left Wall by Ocean #4": 130300178,
+      "Observing - Coin on Left Wall by Ocean #5": 130300180,
+      "Observing - Coin on Left Wall by Ocean #6": 130300182,
+      "Observing - Coin on Left Wall by Ocean #7": 130300184,
+      "Observing - Coin on Left Wall by Ocean #8": 130300186,
+      "Observing - Coin on Left Wall by Ocean #9": 130300188,
+      "Observing - Coin on Left Wall by Ocean #10": 130300190,
+      "Observing - Coin on Left Wall by Ocean #11": 130300192,
+      "Observing - Coin on Left Wall by Ocean #12": 130300194,
+      "Observing - Coin on Left Wall by Ocean #13": 130300195,
+      "Observing - Coin on Left Wall by Ocean #14": 130300196,
+      "Observing - Coin on Left Wall by Ocean #15": 130300197,
+      "Observing - Coin on Left Wall by Ocean #16": 130300198,
+      "Observing - Coin on Left Wall by Ocean #17": 130300199,
+      "Observing - Coin on Left Wall by Ocean #18": 130300200,
+      "Observing - Coin on Left Wall by Ocean #19": 130300201,
+      "Observing - Coin on Left Wall by Ocean #20": 130300202,
+      "Observing - Coin on Left Wall by Ocean #21": 130300203,
+      "Observing - Coin on Second Wall Segment Right of Gear #1": 130300163,
+      "Observing - Coin on Second Wall Segment Right of Gear #2": 130300165,
+      "Observing - Coin on Second Wall Segment Right of Gear #3": 130300167,
+      "Observing - Coin on Second Wall Segment Right of Gear #4": 130300169,
+      "Observing - Coin on Second Wall Segment Right of Gear #5": 130300171
+    }
+  },
+  "Observing - Wall Towers": {
+    "level": "Ruined Observatory",
+    "sublevel": "Observing",
+    "coinbags": {
+      "Observing - Coin Bag on Ocean Wall Tower #1": 130300265,
+      "Observing - Coin Bag on Ocean Wall Tower #2": 130300266
+    },
+    "connections": {
+      "Observing - Rooftop Area": "X1+B1"
+    }
+  },
+  "Observing - Inside the Walls": {
+    "level": "Ruined Observatory",
+    "sublevel": "Observing",
+    "coins": {
+      "Observing - Coin Inside the Castle Walls #1": 130300036,
+      "Observing - Coin Inside the Castle Walls #2": 130300040,
+      "Observing - Coin Inside the Castle Walls #3": 130300035,
+      "Observing - Coin Inside the Castle Walls #4": 130300044,
+      "Observing - Coin Inside the Castle Walls #5": 130300039,
+      "Observing - Coin Inside the Castle Walls #6": 130300034,
+      "Observing - Coin Inside the Castle Walls #7": 130300048,
+      "Observing - Coin Inside the Castle Walls #8": 130300043,
+      "Observing - Coin Inside the Castle Walls #9": 130300038,
+      "Observing - Coin Inside the Castle Walls #10": 130300033,
+      "Observing - Coin Inside the Castle Walls #11": 130300047,
+      "Observing - Coin Inside the Castle Walls #12": 130300042,
+      "Observing - Coin Inside the Castle Walls #13": 130300037,
+      "Observing - Coin Inside the Castle Walls #14": 130300046,
+      "Observing - Coin Inside the Castle Walls #15": 130300041,
+      "Observing - Coin Inside the Castle Walls #16": 130300045
+    },
+    "cheeses": {
+      "Observing - Cheese Inside the Castle Walls": 132100004
+    },
+    "connections": {
+      "Observing - Low Walls": "GP/J1",
+      "Observing - Wall Section Nearest Rocky Cliff Area": "GP",
+      "Observing - Rear Wall Section Near Ocean": "GP",
+      "Observing - Awkwardly Positioned Walls": "GP",
+      "Observing - Cliff Outcrop": "GP/B1/J1"
+    },
+    "subwarps": {
+      "Observing - Castle Entrance": ["The Green Place - Lower Floors", ""]
+    }
+  },
+  "Observing - Cliff Outcrop": {
+    "level": "Ruined Observatory",
+    "sublevel": "Observing",
+    "chests": {
+      "Observing - Chest on Gears Behind Castle": 130300263
+    },
+    "coins": {
+      "Observing - Coin in Square on Upper Rocky Cliff Area #1": 130300230,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #2": 130300229,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #3": 130300228,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #4": 130300227,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #5": 130300226,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #6": 130300235,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #7": 130300234,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #8": 130300233,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #9": 130300232,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #10": 130300231,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #11": 130300241,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #12": 130300240,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #13": 130300239,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #14": 130300238,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #15": 130300237,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #16": 130300247,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #17": 130300246,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #18": 130300245,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #19": 130300244,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #20": 130300243,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #21": 130300253,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #22": 130300252,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #23": 130300251,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #24": 130300250,
+      "Observing - Coin in Square on Upper Rocky Cliff Area #25": 130300249,
+      "Observing - Coin Under Gears on Upper Rocky Cliff Area #1": 130300236,
+      "Observing - Coin Under Gears on Upper Rocky Cliff Area #2": 130300242,
+      "Observing - Coin Under Gears on Upper Rocky Cliff Area #3": 130300248,
+      "Observing - Coin Under Gears on Upper Rocky Cliff Area #4": 130300254,
+      "Observing - Coin Under Gears on Upper Rocky Cliff Area #5": 130300255,
+      "Observing - Coin Under Bridge on Upper Rocky Cliff Area #1": 130300262,
+      "Observing - Coin Under Bridge on Upper Rocky Cliff Area #2": 130300261,
+      "Observing - Coin Under Bridge on Upper Rocky Cliff Area #3": 130300260,
+      "Observing - Coin Under Bridge on Upper Rocky Cliff Area #4": 130300259,
+      "Observing - Coin Under Bridge on Upper Rocky Cliff Area #5": 130300258,
+      "Observing - Coin Under Bridge on Upper Rocky Cliff Area #6": 130300257,
+      "Observing - Coin Under Bridge on Upper Rocky Cliff Area #7": 130300256
+    },
+    "cheeses": {
+      "Observing - Cheese Near Ocean on Upper Rocky Cliff Area": 132100001,
+      "Observing - Cheese Near Castle on Upper Rocky Cliff Area": 132100003
+    },
+    "connections": {
+      "Observing - Flat-Topped Towers Above Cliff Area": "J1 | B1+GP",
+      "Observing - Tower Structure Above Cliff Area": "J1 | B1+GP",
+      "Observing - Tower Hat": "X2",
+      "Observing - Wall Section Nearest Rocky Cliff Area": ""
+    },
+    "specialrules": {
+      "Observing - Chest on Gears Behind Castle": "GP/J1 | X1+B1 | X1 & {Observing - The Green Place Exit Platform}"
+    }
+  },
+  "Observing - Flat-Topped Towers Above Cliff Area": {
+    "level": "Ruined Observatory",
+    "sublevel": "Observing",
+    "coinbags": {
+      "Observing - Coin Bag on Wall Flat-Topped Tower": 130300300
+    },
+    "coins": {
+      "Observing - Coin on Tower Above Upper Rocky Cliff Area #1": 130300340,
+      "Observing - Coin on Tower Above Upper Rocky Cliff Area #2": 130300343,
+      "Observing - Coin on Tower Above Upper Rocky Cliff Area #3": 130300341,
+      "Observing - Coin on Tower Above Upper Rocky Cliff Area #4": 130300344
+    },
+    "connections": {
+      "Observing - Tower Hat": ""
+    }
+  },
+  "Observing - Tower Structure Above Cliff Area": {
+    "level": "Ruined Observatory",
+    "sublevel": "Observing",
+    "gears": {
+      "Observing - Gear - Tower Above Upper Rocky Cliff Area": 130100001
+    },
+    "coins": {
+      "Observing - Coin on Tower Bridge Above Upper Rocky Cliff Area #1": 130300333,
+      "Observing - Coin on Tower Bridge Above Upper Rocky Cliff Area #2": 130300334,
+      "Observing - Coin on Tower Bridge Above Upper Rocky Cliff Area #3": 130300335,
+      "Observing - Coin on Tower Bridge Above Upper Rocky Cliff Area #4": 130300336,
+      "Observing - Coin on Tower Bridge Above Upper Rocky Cliff Area #5": 130300337,
+      "Observing - Coin on Tower Bridge Above Upper Rocky Cliff Area #6": 130300338,
+      "Observing - Coin on Tower Bridge Above Upper Rocky Cliff Area #7": 130300339,
+      "Observing - Coin on Tower Bridge Below The Green Place Exit Bridge #1": 130300354,
+      "Observing - Coin on Tower Bridge Below The Green Place Exit Bridge #2": 130300353,
+      "Observing - Coin on Tower Bridge Below The Green Place Exit Bridge #3": 130300352,
+      "Observing - Coin on Tower Bridge Below The Green Place Exit Bridge #4": 130300351,
+      "Observing - Coin on Tower Bridge Below The Green Place Exit Bridge #5": 130300350,
+      "Observing - Coin on Tower Bridge Below The Green Place Exit Bridge #6": 130300349,
+      "Observing - Coin on Tower Bridge Below The Green Place Exit Bridge #7": 130300348,
+      "Observing - Coin on Tower Bridge Below The Green Place Exit Bridge #8": 130300347,
+      "Observing - Coin on Tower Bridge Below The Green Place Exit Bridge #9": 130300346,
+      "Observing - Coin on Tower Below The Green Place Exit Brdige #1": 130300371,
+      "Observing - Coin on Tower Below The Green Place Exit Brdige #2": 130300374,
+      "Observing - Coin on Tower Below The Green Place Exit Brdige #3": 130300373,
+      "Observing - Coin on Tower Below The Green Place Exit Brdige #4": 130300372,
+      "Observing - Coin on Tower Below The Green Place Exit Brdige #5": 130300375
+    },
+    "connections": {
+      "Observing - The Green Place Exit Platform": "GP/J1",
+      "Observing - Cliff Outcrop": ""
+    },
+    "specialrules": {
+      "Observing - Gear - Tower Above Upper Rocky Cliff Area": "GP/B1/J1"
+    }
+  },
+  "Observing - Tower Hat": {
+    "level": "Ruined Observatory",
+    "sublevel": "Observing",
+    "hats": {
+      "Tower Hat": 130700031
+    }
+  },
+  "Observing - The Green Place Exit Platform": {
+    "level": "Ruined Observatory",
+    "sublevel": "Observing",
+    "bunnies": {
+      "Observing - Bunny - Tower Near The Green Place Exit": 130200001
+    },
+    "chests": {
+      "Observing - Chest on Wall Tower Behind Castle": 130300376
+    },
+    "coinbags": {
+      "Observing - Coin Bag on Bridge Leading From The Green Place Exit": 130300409
+    },
+    "coins": {
+      "Observing - Coin on Bridge Leading From The Green Place Exit #1": 130300419,
+      "Observing - Coin on Bridge Leading From The Green Place Exit #2": 130300418,
+      "Observing - Coin on Bridge Leading From The Green Place Exit #3": 130300417,
+      "Observing - Coin on Bridge Leading From The Green Place Exit #4": 130300416,
+      "Observing - Coin on Bridge Leading From The Green Place Exit #5": 130300415,
+      "Observing - Coin on Bridge Leading From The Green Place Exit #6": 130300414,
+      "Observing - Coin on Bridge Leading From The Green Place Exit #7": 130300413,
+      "Observing - Coin on Bridge Leading From The Green Place Exit #8": 130300412,
+      "Observing - Coin on Bridge Leading From The Green Place Exit #9": 130300411,
+      "Observing - Coin on Bridge Leading From The Green Place Exit #10": 130300410
+    },
+    "checkpoints": {
+      "Observing - Checkpoint Near The Green Place Exit": 130900640
+    },
+    "connections": {
+      "Observing - Rooftop Area": "GP/J1",
+      "Observing - Broken Bridge": "GP | J1 & X1/B1",
+      "Observing - Flat-Topped Towers Above Cliff Area": "GP",
+      "Observing - Tower Structure Above Cliff Area": "",
+      "Observing - Rear Wall Section Near Ocean": "",
+      "Observing - Towers on The Green Place Exit Platform": "X1 & J1/B1 | GP"
+    },
+    "subwarps": {
+      "Observing - Castle Exit": ["The Green Place - Upper Floors", ""]
+    },
+    "specialrules": {
+      "Observing - Bunny - Tower Near The Green Place Exit": "{Observing - Castle Rooftop Lower Towers} | X1+GP | X2+J1",
+      "Observing - Chest on Wall Tower Behind Castle": "B1/J1"
+    }
+  },
+  "Observing - Towers on The Green Place Exit Platform": {
+    "level": "Ruined Observatory",
+    "sublevel": "Observing",
+    "chests": {
+      "Observing - Chest on Tower Above The Green Place Exit Bridge": 130300456
+    },
+    "coinbags": {
+      "Observing - Coin Bag on Tower Above The Green Place Exit Bridge": 130300454
+    }
+  },
+  "Observing - Broken Bridge": {
+    "level": "Ruined Observatory",
+    "sublevel": "Observing",
+    "coins": {
+      "Observing - Coin on Broken Bridge Towards Telescope #1": 130300407,
+      "Observing - Coin on Broken Bridge Towards Telescope #2": 130300406,
+      "Observing - Coin on Broken Bridge Towards Telescope #3": 130300405,
+      "Observing - Coin on Broken Bridge Towards Telescope #4": 130300404,
+      "Observing - Coin on Broken Bridge Towards Telescope #5": 130300403,
+      "Observing - Coin on Broken Bridge Towards Telescope #6": 130300402,
+      "Observing - Coin on Broken Bridge Towards Telescope #7": 130300401,
+      "Observing - Coin on Broken Bridge Towards Telescope #8": 130300400,
+      "Observing - Coin on Broken Bridge Towards Telescope #9": 130300399,
+      "Observing - Coin on Broken Bridge Towards Telescope #10": 130300398
+    },
+    "connections": {
+      "Observing - Telescope Platform": "GP | J1 & X1/B1"
+    }
+  },
+  "Observing - Telescope Platform": {
+    "level": "Ruined Observatory",
+    "sublevel": "Observing",
+    "gears": {
+      "Observing - Gear - Tower on Telescope Platform": 130100005
+    },
+    "coins": {
+      "Observing - Coin on Telescope Platform #1": 130300397,
+      "Observing - Coin on Telescope Platform #2": 130300396,
+      "Observing - Coin on Telescope Platform #3": 130300395,
+      "Observing - Coin on Telescope Platform #4": 130300394,
+      "Observing - Coin on Telescope Platform #5": 130300393,
+      "Observing - Coin on Telescope Platform #6": 130300392,
+      "Observing - Coin on Telescope Platform #7": 130300391,
+      "Observing - Coin on Telescope Platform #8": 130300390,
+      "Observing - Coin on Telescope Platform #9": 130300389,
+      "Observing - Coin on Telescope Platform #10": 130300388
+    },
+    "cheeses": {
+      "Observing - Cheese on Telescope Platform": 132100005
+    },
+    "specialrules": {
+      "Observing - Gear - Tower on Telescope Platform": "B2 & X1/J1/GP"
+    }
+  },
+  "Observing - Rooftop Area": {
+    "level": "Ruined Observatory",
+    "sublevel": "Observing",
+    "gears": {
+      "Observing - Gear - Small Tower on Side of Castle": 130100003,
+      "Observing - Gear - Side Tower Near The Green Place Exit": 130100002
+    },
+    "coins": {
+      "Observing - Coin on Castle Roof #1": 130300442,
+      "Observing - Coin on Castle Roof #2": 130300443,
+      "Observing - Coin on Castle Roof #3": 130300444,
+      "Observing - Coin on Castle Roof #4": 130300445,
+      "Observing - Coin on Castle Roof #5": 130300446,
+      "Observing - Coin on Castle Roof #6": 130300447,
+      "Observing - Coin on Castle Roof #7": 130300448,
+      "Observing - Coin on Castle Roof #8": 130300449,
+      "Observing - Coin on Castle Roof #9": 130300450,
+      "Observing - Coin on Castle Roof #10": 130300451,
+      "Observing - Coin on Castle Roof #11": 130300452,
+      "Observing - Coin on Castle Roof #12": 130300431,
+      "Observing - Coin on Castle Roof #13": 130300432,
+      "Observing - Coin on Castle Roof #14": 130300433,
+      "Observing - Coin on Castle Roof #15": 130300434,
+      "Observing - Coin on Castle Roof #16": 130300435,
+      "Observing - Coin on Castle Roof #17": 130300436,
+      "Observing - Coin on Castle Roof #18": 130300437,
+      "Observing - Coin on Castle Roof #19": 130300438,
+      "Observing - Coin on Castle Roof #20": 130300439,
+      "Observing - Coin on Castle Roof #21": 130300440,
+      "Observing - Coin on Castle Roof #22": 130300441,
+      "Observing - Coin on Castle Roof #23": 130300420,
+      "Observing - Coin on Castle Roof #24": 130300421,
+      "Observing - Coin on Castle Roof #25": 130300422,
+      "Observing - Coin on Castle Roof #26": 130300423,
+      "Observing - Coin on Castle Roof #27": 130300424,
+      "Observing - Coin on Castle Roof #28": 130300425,
+      "Observing - Coin on Castle Roof #29": 130300426,
+      "Observing - Coin on Castle Roof #30": 130300427,
+      "Observing - Coin on Castle Roof #31": 130300428,
+      "Observing - Coin on Castle Roof #32": 130300429,
+      "Observing - Coin on Castle Roof #33": 130300430,
+      "Observing - Coin on Castle Rooftop Tower": 130300459
+    },
+    "cheeses": {
+      "Observing - Cheese on Castle Roof": 132100000
+    },
+    "connections": {
+      "Observing - Castle Rooftop Lower Towers": "B1 | X1+J2+GP",
+      "Observing - Flat-Topped Towers Above Cliff Area": "",
+      "Observing - The Green Place Exit Platform": "",
+      "Observing - Starting Area": ""
+    },
+    "subwarps": {
+      "Observing - Rooftop Door": ["Rooftops - Starting Area", "GP/J1/B1"]
+    },
+    "specialrules": {
+      "Observing - Gear - Side Tower Near The Green Place Exit": "GP/B1/J1",
+      "Observing - Coin on Castle Rooftop Tower": "{Observing - Castle Rooftop Lower Towers} | X1+J2"
+    }
+  },
+  "Observing - Castle Rooftop Lower Towers": {
+    "level": "Ruined Observatory",
+    "sublevel": "Observing",
+    "coinbags": {
+      "Observing - Coin Bag on Castle Rooftop Tower #1": 130300461,
+      "Observing - Coin Bag on Castle Rooftop Tower #2": 130300460
+    },
+    "connections": {
+      "Observing - Castle Rooftop Upper Towers": "B1"
+    }
+  },
+  "Observing - Castle Rooftop Upper Towers": {
+    "level": "Ruined Observatory",
+    "sublevel": "Observing",
+    "gears": {
+      "Observing - Gear - Top of the Castle": 130100004,
+      "Observing - Gear - Lone Tower in the Sea": 130100012
+    },
+    "chests": {
+      "Observing - Chest on Castle Rooftop Tower": 130300462
+    },
+    "connections": {
+      "Observing - Broken Bridge": "B1",
+      "Observing - Telescope Platform": "X1+X-2+B2 | X2+B1"
+    }
+  },
+  "The Green Place - Lower Floors": {
+    "level": "Ruined Observatory",
+    "sublevel": "The Green Place",
+    "gears": {
+      "The Green Place - Gear - On Bookcase on Ground Floor": 130100006
+    },
+    "coinbags": {
+      "The Green Place - Coin Bag in Back of Entrance Room #1": 130300010,
+      "The Green Place - Coin Bag in Back of Entrance Room #2": 130300007,
+      "The Green Place - Coin Bag in Back of Entrance Room #3": 130300004
+    },
+    "coins": {
+      "The Green Place - Coin in Back of Entrance Room #1": 130300009,
+      "The Green Place - Coin in Back of Entrance Room #2": 130300008,
+      "The Green Place - Coin in Back of Entrance Room #3": 130300006,
+      "The Green Place - Coin in Back of Entrance Room #4": 130300005,
+      "The Green Place - Coin on Ramp to Second Floor #1": 130300003,
+      "The Green Place - Coin on Ramp to Second Floor #2": 130300071,
+      "The Green Place - Coin on Ramp to Second Floor #3": 130300074,
+      "The Green Place - Coin on Ramp to Second Floor #4": 130300081,
+      "The Green Place - Coin on Ramp to Second Floor #5": 130300090,
+      "The Green Place - Coin on Ramp to Second Floor #6": 130300096,
+      "The Green Place - Coin on Ramp to Second Floor #7": 130300108,
+      "The Green Place - Coin on First Collapsing Platform Bridge #1": 130300109,
+      "The Green Place - Coin on First Collapsing Platform Bridge #2": 130300110,
+      "The Green Place - Coin on First Collapsing Platform Bridge #3": 130300111,
+      "The Green Place - Coin on First Collapsing Platform Bridge #4": 130300112,
+      "The Green Place - Coin on First Collapsing Platform Bridge #5": 130300113,
+      "The Green Place - Coin on Right Collapsing Platform Bridge After Checkpoint #1": 130300114,
+      "The Green Place - Coin on Right Collapsing Platform Bridge After Checkpoint #2": 130300115,
+      "The Green Place - Coin on Right Collapsing Platform Bridge After Checkpoint #3": 130300116,
+      "The Green Place - Coin on Right Collapsing Platform Bridge After Checkpoint #4": 130300117,
+      "The Green Place - Coin on Right Collapsing Platform Bridge After Checkpoint #5": 130300118,
+      "The Green Place - Coin on Right Collapsing Platform Bridge After Checkpoint #6": 130300119,
+      "The Green Place - Coin on Right Collapsing Platform Bridge After Checkpoint #7": 130300120,
+      "The Green Place - Coin on Left Collapsing Platform Bridge After Checkpoint #1": 130300121,
+      "The Green Place - Coin on Left Collapsing Platform Bridge After Checkpoint #2": 130300127,
+      "The Green Place - Coin on Left Collapsing Platform Bridge After Checkpoint #3": 130300128,
+      "The Green Place - Coin on Left Collapsing Platform Bridge After Checkpoint #4": 130300129,
+      "The Green Place - Coin on Left Collapsing Platform Bridge After Checkpoint #5": 130300130,
+      "The Green Place - Coin on Left Collapsing Platform Bridge After Checkpoint #6": 130300131,
+      "The Green Place - Coin on Left Collapsing Platform Bridge After Checkpoint #7": 130300132
+    },
+    "checkpoints": {
+      "The Green Place - Checkpoint": 130900055
+    },
+    "connections": {
+      "The Green Place - Secret Library": "MoskHat",
+      "The Green Place - Middle Floors": "GP/J1",
+      "The Green Place - Ground Floor Left Bookcase": "GP/J1 | X2+B2",
+      "The Green Place - Ground Floor Right Bookcases": "GP | X1+J1 | X-1+J2 | X1+X-2+B2 | X2+B1"
+    },
+    "subwarps": {
+      "The Green Place - Entrance Door": ["Observing - Inside the Walls", ""]
+    },
+    "specialrules": {
+      "The Green Place - Gear - On Bookcase on Ground Floor": "GP/J1 | X1+B1 | X2 & {Observing - Rooftop Area}"
+    }
+  },
+  "The Green Place - Ground Floor Left Bookcase": {
+    "level": "Ruined Observatory",
+    "sublevel": "The Green Place",
+    "coins": {
+      "The Green Place - Coin on Bookcase Left of Entrance #1": 130300085,
+      "The Green Place - Coin on Bookcase Left of Entrance #2": 130300086,
+      "The Green Place - Coin on Bookcase Left of Entrance #3": 130300087,
+      "The Green Place - Coin on Bookcase Left of Entrance #4": 130300088,
+      "The Green Place - Coin on Bookcase Left of Entrance #5": 130300089
+    }
+  },
+  "The Green Place - Ground Floor Right Bookcases": {
+    "level": "Ruined Observatory",
+    "sublevel": "The Green Place",
+    "chests": {
+      "The Green Place - Chest on Bookcase Right of Entrance": 130300082
+    },
+    "coinbags": {
+      "The Green Place - Coin Bag on Bookcase Right of Entrance #1": 130300083,
+      "The Green Place - Coin Bag on Bookcase Right of Entrance #2": 130300084
+    },
+    "coins": {
+      "The Green Place - Coin on Ground Floor Bookcase Near Ramp #1": 130300100,
+      "The Green Place - Coin on Ground Floor Bookcase Near Ramp #2": 130300099,
+      "The Green Place - Coin on Ground Floor Bookcase Near Ramp #3": 130300098,
+      "The Green Place - Coin on Ground Floor Bookcase Near Ramp #4": 130300103,
+      "The Green Place - Coin on Ground Floor Bookcase Near Ramp #5": 130300102,
+      "The Green Place - Coin on Ground Floor Bookcase Near Ramp #6": 130300101,
+      "The Green Place - Coin on Ground Floor Bookcase Near Ramp #7": 130300106,
+      "The Green Place - Coin on Ground Floor Bookcase Near Ramp #8": 130300105,
+      "The Green Place - Coin on Ground Floor Bookcase Near Ramp #9": 130300104
+    }
+  },
+  "The Green Place - Secret Library": {
+    "level": "Ruined Observatory",
+    "sublevel": "The Green Place",
+    "connections": {
+      "The Green Place - Secret Library First Bookcase": "X1/J1 & GP | X-2+J2 | X2+J1"
+    }
+  },
+  "The Green Place - Secret Library First Bookcase": {
+    "level": "Ruined Observatory",
+    "sublevel": "The Green Place",
+    "connections": {
+      "The Green Place - Secret Library High Ground": "X2/J1"
+    }
+  },
+  "The Green Place - Secret Library High Ground": {
+    "level": "Ruined Observatory",
+    "sublevel": "The Green Place"
+  },
+  "The Green Place - Middle Floors": {
+    "level": "Ruined Observatory",
+    "sublevel": "The Green Place",
+    "coins": {
+      "The Green Place - Coin on Middle Floor #1": 130300218,
+      "The Green Place - Coin on Middle Floor #2": 130300219,
+      "The Green Place - Coin on Middle Floor #3": 130300220,
+      "The Green Place - Coin on Middle Floor #4": 130300221,
+      "The Green Place - Coin on Middle Floor #5": 130300222,
+      "The Green Place - Coin on Middle Floor #6": 130300223,
+      "The Green Place - Coin on Middle Floor #7": 130300224,
+      "The Green Place - Coin on Middle Floor #8": 130300225,
+      "The Green Place - Coin on Right Collapsing Platform to Top Floor #1": 130300284,
+      "The Green Place - Coin on Right Collapsing Platform to Top Floor #2": 130300285,
+      "The Green Place - Coin on Left Collapsing Platform to Top Floor #1": 130300297,
+      "The Green Place - Coin on Left Collapsing Platform to Top Floor #2": 130300299
+    },
+    "connections": {
+      "The Green Place - Lower Floors": "GP/B1/J1",
+      "The Green Place - Middle Floors High Ground": "GP/J1"
+    }
+  },
+  "The Green Place - Middle Floors High Ground": {
+    "level": "Ruined Observatory",
+    "sublevel": "The Green Place",
+    "gears": {
+      "The Green Place - Gear - In the Air in Passageway": 130100007
+    },
+    "hats": {
+      "Moon Globe Hat": 130700030
+    }
+  },
+  "The Green Place - Upper Floors": {
+    "level": "Ruined Observatory",
+    "sublevel": "The Green Place",
+    "coins": {
+      "The Green Place - Coin Left of Upper Floor Globes #1": 130300302,
+      "The Green Place - Coin Left of Upper Floor Globes #2": 130300307,
+      "The Green Place - Coin Left of Upper Floor Globes #3": 130300312,
+      "The Green Place - Coin Left of Upper Floor Globes #4": 130300303,
+      "The Green Place - Coin Left of Upper Floor Globes #5": 130300308,
+      "The Green Place - Coin Left of Upper Floor Globes #6": 130300313,
+      "The Green Place - Coin Left of Upper Floor Globes #7": 130300304,
+      "The Green Place - Coin Left of Upper Floor Globes #8": 130300309,
+      "The Green Place - Coin Left of Upper Floor Globes #9": 130300314,
+      "The Green Place - Coin Left of Upper Floor Globes #10": 130300305,
+      "The Green Place - Coin Left of Upper Floor Globes #11": 130300310,
+      "The Green Place - Coin Left of Upper Floor Globes #12": 130300315,
+      "The Green Place - Coin Left of Upper Floor Globes #13": 130300306,
+      "The Green Place - Coin Left of Upper Floor Globes #14": 130300311,
+      "The Green Place - Coin Left of Upper Floor Globes #15": 130300316,
+      "The Green Place - Coin Right of Upper Floor Globes #1": 130300318,
+      "The Green Place - Coin Right of Upper Floor Globes #2": 130300323,
+      "The Green Place - Coin Right of Upper Floor Globes #3": 130300328,
+      "The Green Place - Coin Right of Upper Floor Globes #4": 130300319,
+      "The Green Place - Coin Right of Upper Floor Globes #5": 130300324,
+      "The Green Place - Coin Right of Upper Floor Globes #6": 130300329,
+      "The Green Place - Coin Right of Upper Floor Globes #7": 130300320,
+      "The Green Place - Coin Right of Upper Floor Globes #8": 130300325,
+      "The Green Place - Coin Right of Upper Floor Globes #9": 130300330,
+      "The Green Place - Coin Right of Upper Floor Globes #10": 130300321,
+      "The Green Place - Coin Right of Upper Floor Globes #11": 130300326,
+      "The Green Place - Coin Right of Upper Floor Globes #12": 130300331,
+      "The Green Place - Coin Right of Upper Floor Globes #13": 130300322,
+      "The Green Place - Coin Right of Upper Floor Globes #14": 130300327,
+      "The Green Place - Coin Right of Upper Floor Globes #15": 130300332,
+      "The Green Place - Coin Leading to Exit #1": 130300365,
+      "The Green Place - Coin Leading to Exit #2": 130300366,
+      "The Green Place - Coin Leading to Exit #3": 130300367,
+      "The Green Place - Coin Leading to Exit #4": 130300368,
+      "The Green Place - Coin Leading to Exit #5": 130300369
+    },
+    "connections": {
+      "The Green Place - Middle Floors": "",
+      "The Green Place - Upper Floors High Ground": "GP/B1/J1"
+    },
+    "subwarps": {
+      "The Green Place - Exit Door": ["Observing - The Green Place Exit Platform", ""]
+    }
+  },
+  "The Green Place - Upper Floors High Ground": {
+    "level": "Ruined Observatory",
+    "sublevel": "The Green Place",
+    "gears": {
+      "The Green Place - Gear - On Top of Moon Globe": 130100008,
+      "The Green Place - Gear - Ledge on Top Floor": 130100009
+    },
+    "coinbags": {
+      "The Green Place - Coin Bag on Bookcase on Middle Floor": 130300287,
+      "The Green Place - Coin Bag on Left Collapsing Plaform Path on Top Floor": 130300386,
+      "The Green Place - Coin Bag on Right Collapsing Platform Path on Top Floor": 130300385
+    },
+    "coins": {
+      "The Green Place - Coin on Bookcase on Middle Floor #1": 130300288,
+      "The Green Place - Coin on Bookcase on Middle Floor #2": 130300286,
+      "The Green Place - Coin on Left Collapsing Plaform Path on Top Floor #1": 130300384,
+      "The Green Place - Coin on Left Collapsing Plaform Path on Top Floor #2": 130300383,
+      "The Green Place - Coin on Left Collapsing Plaform Path on Top Floor #3": 130300382,
+      "The Green Place - Coin on Right Collapsing Platform Path on Top Floor #1": 130300380,
+      "The Green Place - Coin on Right Collapsing Platform Path on Top Floor #2": 130300379,
+      "The Green Place - Coin on Right Collapsing Platform Path on Top Floor #3": 130300378
+    },
+    "connections": {
+      "The Green Place - Middle Floors High Ground": "X2+B1"
+    }
+  },
+  "Rooftops - Starting Area": {
+    "level": "Ruined Observatory",
+    "sublevel": "Rooftops",
+    "bunnies": {
+      "Rooftops - Bunny - On Entrance": 130200002
+    },
+    "checkpoints": {
+      "Rooftops - Checkpoint Near Start": 130901775
+    },
+    "connections": {
+      "Rooftops - Roof in Front of Start": "GP/B1 | X1+J1",
+      "Rooftops - Final Collapsing Bridge Area": "B1"
+    },
+    "subwarps": {
+      "Rooftops - Exit": ["Observing - Rooftop Area", "SAR"]
+    },
+    "specialrules": {
+      "Rooftops - Bunny - On Entrance": "B1/GP"
+    }
+  },
+  "Rooftops - Roof in Front of Start": {
+    "level": "Ruined Observatory",
+    "sublevel": "Rooftops",
+    "coinbags": {
+      "Rooftops - Coin Bag on Roof in Front of Start": 130300072
+    },
+    "coins": {
+      "Rooftops - Coin on Roof in Front of Start #1": 130300001,
+      "Rooftops - Coin on Roof in Front of Start #2": 130300002,
+      "Rooftops - Coin on Roof in Front of Start #3": 130300070
+    },
+    "connections": {
+      "Rooftops - High Ground": "B2 | X1+B1 & GP/X2_J1"
+    }
+  },
+  "Rooftops - High Ground": {
+    "level": "Ruined Observatory",
+    "sublevel": "Rooftops",
+    "gears": {
+      "Rooftops - Gear - Rectangular Building's Roof": 130100010
+    },
+    "coinbags": {
+      "Rooftops - Coin Bag on Lone Tower": 130300296,
+      "Rooftops - Coin Bag on Higher Flat-Topped Tower After Checkpoint": 130300292
+    },
+    "coins": {
+      "Rooftops - Coin Near Gear on Rectangular Building's Roof #1": 130300126,
+      "Rooftops - Coin Near Gear on Rectangular Building's Roof #2": 130300125,
+      "Rooftops - Coin Near Gear on Rectangular Building's Roof #3": 130300123,
+      "Rooftops - Coin Near Gear on Rectangular Building's Roof #4": 130300122,
+      "Rooftops - Coin on Lone Tower": 130300301,
+      "Rooftops - Coin on Midway Point Tower": 130300364,
+      "Rooftops - Coin Underneath Midway Checkpoint #1": 130300272,
+      "Rooftops - Coin Underneath Midway Checkpoint #2": 130300273,
+      "Rooftops - Coin Underneath Midway Checkpoint #3": 130300274,
+      "Rooftops - Coin Underneath Midway Checkpoint #4": 130300275,
+      "Rooftops - Coin Underneath Midway Checkpoint #5": 130300276,
+      "Rooftops - Coin Underneath Midway Checkpoint #6": 130300277,
+      "Rooftops - Coin Underneath Midway Checkpoint #7": 130300278,
+      "Rooftops - Coin Underneath Midway Checkpoint #8": 130300279,
+      "Rooftops - Coin Underneath Midway Checkpoint #9": 130300280,
+      "Rooftops - Coin Underneath Midway Checkpoint #10": 130300281,
+      "Rooftops - Coin Underneath Midway Checkpoint #11": 130300282,
+      "Rooftops - Coin Between Towers After Checkpoint #1": 130300361,
+      "Rooftops - Coin Between Towers After Checkpoint #2": 130300362,
+      "Rooftops - Coin Between Towers After Checkpoint #3": 130300363,
+      "Rooftops - Coin Between Towers After Checkpoint #4": 130300358,
+      "Rooftops - Coin Between Towers After Checkpoint #5": 130300360,
+      "Rooftops - Coin Between Towers After Checkpoint #6": 130300355,
+      "Rooftops - Coin Between Towers After Checkpoint #7": 130300356,
+      "Rooftops - Coin Between Towers After Checkpoint #8": 130300357,
+      "Rooftops - Coin on Higher Flat-Topped Tower After Checkpoint #1": 130300294,
+      "Rooftops - Coin on Higher Flat-Topped Tower After Checkpoint #2": 130300291,
+      "Rooftops - Coin on Higher Flat-Topped Tower After Checkpoint #3": 130300293,
+      "Rooftops - Coin on Higher Flat-Topped Tower After Checkpoint #4": 130300290,
+      "Rooftops - Coin on Lower Flat-Topped Tower After Checkpoint #1": 130300271,
+      "Rooftops - Coin on Lower Flat-Topped Tower After Checkpoint #2": 130300268,
+      "Rooftops - Coin on Lower Flat-Topped Tower After Checkpoint #3": 130300269,
+      "Rooftops - Coin on Lower Flat-Topped Tower After Checkpoint #4": 130300270,
+      "Rooftops - Coin on Lower Flat-Topped Tower After Checkpoint #5": 130300267
+    },
+    "checkpoints": {
+      "Rooftops - Checkpoint at Midway Point": 130901780
+    }
+  },
+  "Rooftops - Final Collapsing Bridge Area": {
+    "level": "Ruined Observatory",
+    "sublevel": "Rooftops",
+    "gears": {
+      "Rooftops - Gear - Near Collapsing Platforms": 130100011
+    },
+    "coins": {
+      "Rooftops - Coin on Collapsing Platform Bridge #1": 130300050,
+      "Rooftops - Coin on Collapsing Platform Bridge #2": 130300051,
+      "Rooftops - Coin on Collapsing Platform Bridge #3": 130300052,
+      "Rooftops - Coin on Collapsing Platform Bridge #4": 130300053,
+      "Rooftops - Coin on Collapsing Platform Bridge #5": 130300054,
+      "Rooftops - Coin on Collapsing Platform Bridge #6": 130300055,
+      "Rooftops - Coin on Collapsing Platform Bridge #7": 130300056,
+      "Rooftops - Coin on Collapsing Platform Bridge #8": 130300057,
+      "Rooftops - Coin on Collapsing Platform Bridge #9": 130300058,
+      "Rooftops - Coin on Collapsing Platform Bridge #10": 130300059,
+      "Rooftops - Coin on Collapsing Platform Bridge #11": 130300060,
+      "Rooftops - Coin on Collapsing Platform Bridge #12": 130300061,
+      "Rooftops - Coin on Collapsing Platform Bridge #13": 130300062,
+      "Rooftops - Coin on Collapsing Platform Bridge #14": 130300063,
+      "Rooftops - Coin on Collapsing Platform Bridge #15": 130300064,
+      "Rooftops - Coin on Collapsing Platform Bridge #16": 130300065,
+      "Rooftops - Coin on Lone Collapsing Platform #1": 130300067,
+      "Rooftops - Coin on Lone Collapsing Platform #2": 130300068,
+      "Rooftops - Coin on Lone Collapsing Platform #3": 130300069
+    }
+  }
+}

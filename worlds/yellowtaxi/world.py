@@ -253,7 +253,8 @@ class YellowTaxiWorld(World):
         goal_portal_index : int = -1
 
         if not self.using_ut:
-            self.level_order = level_shuffler.get_level_order(self.options, self.random, self.goal_levels[0])
+            while not level_shuffler.level_order_valid(self.options, self.level_order):
+                self.level_order = level_shuffler.get_level_order(self.options, self.random, self.goal_levels[0])
             #self.log_level_order()
 
         self.included_levels = ["Hub"]
@@ -333,6 +334,10 @@ class YellowTaxiWorld(World):
                 else:
                     self.excluded_regions += ["Granny's Island - Sewer Island",
                                               "Granny's Island - Sewer Island Upper"]
+            elif (self.options.expert_level < 3 and not self.options.shuffle_golden_propeller and
+                  self.level_order[13] == "Ruined Observatory" and not self.using_ut):
+                # Sewer Island would lock itself here otherwise
+                self.early_sewer_island = True
         elif (not self.options.shuffle_orange_switch and self.level_order[13] == "Crash Test Industries"
               and (self.options.expert_level <= 0 or not self.has_golden_propeller_access) and not self.using_ut):
             # Sewer island would lock itself unless this is done
@@ -347,7 +352,7 @@ class YellowTaxiWorld(World):
         if not self.has_password_access:
             if self.options.expert_level <= 0 or (self.options.include_out_of_bounds !=
                                                   self.options.include_out_of_bounds.option_full
-                                                  and self.options.expert_level < 3):
+                                                  and self.options.expert_level < 2):
                 self.excluded_regions += ["Morio's Lab - Fifth Floor Ruined Observatory Area",
                                           "Morio's Lab - Fifth Floor Golden Propeller",
                                           "Morio's Lab - Ledge Above Ruined Observatory Portal",
@@ -384,6 +389,12 @@ class YellowTaxiWorld(World):
         if not self.has_golden_propeller_access and self.options.expert_level < 1:
             self.excluded_regions += [
                 "Conveyor Belts - Platform Above Starting Area"
+            ]
+        if True: # TODO: Loresanity
+            self.excluded_regions += [
+                "The Green Place - Secret Library",
+                "The Green Place - Secret Library First Bookcase",
+                "The Green Place - Secret Library High Ground",
             ]
 
         # Make sure early items are set as needed

@@ -7,6 +7,37 @@ from .data_loader import (original_portal_level_order, alternative_portal_level_
                           miscellaneous_level_order, unfinished_levels)
 from .options import YellowTaxiOptions
 
+def level_order_valid(options: YellowTaxiOptions, level_order: List[str]) -> bool:
+    # Shuffle hasn't run yet, meaning it is not valid
+    if len(level_order) == 0:
+        return False
+
+    # Run some post-shuffle checks.
+    # These aren't performant due to only running after the entire shuffle and requiring a full runthrough of it again.
+    # These are a last resort, easier to sanity check things are done sooner.
+    # These remaining cases won't happen except in exceedingly rare option combos, so the performance hit is fine here.
+
+    # Expert 0 requires some logical access to items for Tosla HQ
+    if options.expert_level <= 0 and "Tosla HQ" in level_order:
+        # Tosla HQ requires Golden Propeller, which means Ruined Observatory must exist and be accessible
+        if not options.shuffle_golden_propeller:
+            if "Ruined Observatory" not in level_order:
+                return False
+
+        # Tosla HQ requires spike traversal, which means unshuffled golden spring without pizza wheel prog
+        # results in needing access to Tosla's Offices
+        if not options.shuffle_golden_spring:
+            if "Tosla's Offices" not in level_order:
+                if options.pizza_wheels != options.pizza_wheels.option_progression:
+                    return False
+
+    if options.expert_level < 2 and not options.shuffle_morios_password and "Morio's Mind" not in level_order:
+        # If there are supposed to be portals past the door, Mind must be available
+        if level_order[8] != "Excluded":
+            return False
+
+    return True
+
 def get_level_order(options: YellowTaxiOptions, random: Random, goal_portal : str) -> List[str]:
     portal_order : List[str] = []
     valid_portals : List[str] = []
@@ -16,16 +47,34 @@ def get_level_order(options: YellowTaxiOptions, random: Random, goal_portal : st
     if options.portal_order.value == options.portal_order.option_shuffle:
         num_portals : int
         num_portals, valid_portals = get_portal_randomization_count_and_pool(options, goal_portal)
-        random.shuffle(valid_portals)
-        goal_portal_index : int = original_portal_level_order.index(goal_portal)
-        valid_portals.insert(goal_portal_index, goal_portal)
-        for i in range(0, len(original_portal_level_order)):
-            if i < num_portals:
-                portal_order += [valid_portals[i]]
-            else:
-                portal_order += ["Excluded"]
-        valid_portals.remove(goal_portal)
-        shuffled_portals : bool = True
+        while True:
+            if goal_portal in valid_portals:
+                valid_portals.remove(goal_portal)
+            random.shuffle(valid_portals)
+            goal_portal_index : int = original_portal_level_order.index(goal_portal)
+            valid_portals.insert(goal_portal_index, goal_portal)
+            portal_order = []
+            for i in range(0, len(original_portal_level_order)):
+                if i < num_portals:
+                    portal_order += [valid_portals[i]]
+                else:
+                    portal_order += ["Excluded"]
+            shuffled_portals = True
+            # If using separate entrance pools, make sure that these pass necessary tests
+            if options.use_separate_entrance_pools:
+                # TODO: This is fine if moon is separate portal
+                if portal_order[-1] == "Tosla HQ":
+                    continue
+                # If expert level is less than 2, there is no way past the password door without password
+                postdoor_portals : List[str] = [portal_order[8], portal_order[9]]
+                if options.expert_level < 2 and not options.shuffle_morios_password:
+                    if "Morio's Mind" in postdoor_portals:
+                        continue
+                    # TODO: This is also always not allowed if moon is separate portal
+                    if ("Tosla's HQ" in postdoor_portals) and portal_order[10] == "Morio's Mind":
+                        continue
+            valid_portals.remove(goal_portal)
+            break
     else:
         base_portal_order : List[str]
         if options.portal_order.value == options.portal_order.option_internal:
@@ -158,20 +207,34 @@ def get_level_order(options: YellowTaxiOptions, random: Random, goal_portal : st
             while True:
                 random.shuffle(valid_levels)
                 # Closed Granny's Island has a very restrictive start. Make sure first portal remedies this somewhat
-                if shuffled_portals and not options.open_grannys_island:
-                    # Don't let 1st portal be Fecal Matters, Rocket, Psycho Taxi, or Getting Gud!
-                    # None of these levels have immediate access to locations on most settings
-                    if valid_levels[0] in ["Fecal Matters", "Mosk's Rocket", "Getting Gud!"]:
-                        continue
-                    # Psycho Taxi can only be first level if it has some fares. Some have rules so ensure at least 4
-                    if valid_levels[0] == "Psycho Taxi" and options.psycho_taxi_fare_location_count <= 3:
-                        continue
-                    # Don't let Morio's Mind be the first level on Expert 0 (Mind is highly open but *really* hard)
-                    if options.expert_level == 0 and valid_levels[0] == "Morio's Mind":
-                        continue
-                    # If time attacks don't have gears, don't let the first level be a time attack
-                    if not options.time_trial_gears and valid_levels[0].endswith("!"):
-                        continue
+                if shuffled_portals:
+                    # Restrict first portal for lab starts
+                    if not options.open_grannys_island:
+                        # Don't let 1st portal be Fecal Matters, Rocket, Psycho Taxi, or Getting Gud!
+                        # None of these levels have immediate access to locations on most settings
+                        if valid_levels[0] in ["Fecal Matters", "Mosk's Rocket", "Getting Gud!"]:
+                            continue
+                        # Psycho Taxi can only be first level if it has some fares. Some have rules so ensure at least 4
+                        if valid_levels[0] == "Psycho Taxi" and options.psycho_taxi_fare_location_count <= 3:
+                            continue
+                        # Don't let Morio's Mind be the first level on Expert 0 (Mind is highly open but *really* hard)
+                        if options.expert_level == 0 and valid_levels[0] == "Morio's Mind":
+                            continue
+                        # If time attacks don't have gears, don't let the first level be a time attack
+                        if not options.time_trial_gears and valid_levels[0].endswith("!"):
+                            continue
+                    # If expert level is less than 2, there is no way past the password door without password
+                    postdoor_portal_offset : int = 0
+                    if level_order.index(goal_portal) < 8:
+                        postdoor_portal_offset = -1
+                    if options.expert_level < 2 and not options.shuffle_morios_password and len(valid_portals) > 8 + postdoor_portal_offset:
+                        postdoor_portals : List[str] = [valid_levels[8 + postdoor_portal_offset]]
+                        if len(valid_portals) > 9 + postdoor_portal_offset:
+                            postdoor_portals += [valid_levels[9 + postdoor_portal_offset]]
+                        if "Morio's Mind" in postdoor_portals:
+                            continue
+                        #if ("Tosla's HQ" in postdoor_portals) and valid_levels[10] == "Morio's Mind":
+                        #    continue
                 break
             valid_level_index : int = 0
             if shuffled_portals:

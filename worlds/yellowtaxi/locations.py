@@ -617,6 +617,17 @@ def get_special_locations(world: Union[YellowTaxiWorld | None], region_name: str
                     "Morio's Password",
                     location_type=YellowTaxiLocation, item_type=items.YellowTaxiItem
                 )
+        case "Observing - Starting Area":
+            if world is None or world.options.shuffle_golden_propeller:
+                locations = {
+                    "Observing - Talk to Morio": 13_11_00013
+                }
+            else:
+                world.get_region(region_name).add_event(
+                    "Event: Observing - Talk to Morio",
+                    "Golden Propeller Blueprints",
+                    location_type=YellowTaxiLocation, item_type=items.YellowTaxiItem
+                )
         case "Any Hat World":
             if world is None or world.options.hatsanity == world.options.hatsanity.option_hatsanity:
                 locations = {

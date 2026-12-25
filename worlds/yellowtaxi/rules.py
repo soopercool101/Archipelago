@@ -441,6 +441,8 @@ class RuleFactory:
                     Has("Full Game Unlock",
                         options=[OptionFilter(ShuffleFullGame, ShuffleFullGame.option_true)],
                         filtered_resolution=True))
+        if token == "PortalTheMoon":
+            return False_()
         if token == "NPR":
             # No Portal randomization. Placeholder rule for now.
             return True_()
@@ -700,12 +702,17 @@ class RuleFactory:
                 return False_()
             return True_()
         if token.startswith("X"):
-            expert_level = int(token[1:])
+            tokens = token.split("_")
+            expert_level = int(tokens[0][1:])
+            expert_rule : Rule = False_()
             if self.world.using_ut and self.world.options.expert_level < expert_level:
-                return Has(self.world.glitches_item_name, expert_level - self.world.options.expert_level)
-            if self.world.options.expert_level >= expert_level:
-                return True_()
-            return False_()
+                expert_rule = Has(self.world.glitches_item_name, expert_level - self.world.options.expert_level)
+            elif self.world.options.expert_level >= expert_level:
+                expert_rule = True_()
+            if not expert_rule.Resolved.always_false and len(tokens) > 1:
+                for subtoken in tokens[1:]:
+                    expert_rule &= self.parse_token(subtoken)
+            return expert_rule
 
         raise Exception(f"Invalid token: '{token}'")
 

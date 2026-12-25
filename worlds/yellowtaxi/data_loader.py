@@ -23,6 +23,7 @@ regions_json_data : Dict[str, Any] = (load_json_data("LXX.special.json") |
                                       load_json_data("L09.maurizioscity.json") |
                                       load_json_data("L10.crashtestindustries.json") |
                                       load_json_data("L12.moriosmind.json") |
+                                      load_json_data("L13.ruinedobservatory.json") |
                                       load_json_data("L16.rocket.json") |
                                       load_json_data("L17.babysteps.json") |
                                       load_json_data("L18.gettinggud.json") |
@@ -91,7 +92,6 @@ original_level_order : List[str] = original_portal_level_order + grannys_island_
 
 # TODO: Remove levels as they are finished. Remove this list entirely for v1.0.0
 unfinished_levels : List[str] = [
-    "Ruined Observatory",
     "Tosla HQ",
     "The Moon"
 ]
@@ -125,6 +125,9 @@ special_starting_areas : Dict[str, str] = {
     "Morio's Home": "Morio's Island",
     "Arcade Panik": "Arcade Plaza",
     "Tosla's Offices": "Tosla Square",
+    "Ruined Observatory": "Observing",
+    "Tosla HQ": "Anticipation",
+    "The Moon": "Moon",
 }
 
 hat_prices : Dict[str, int] = {
