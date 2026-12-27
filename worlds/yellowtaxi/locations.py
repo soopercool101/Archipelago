@@ -11,8 +11,6 @@ from .names import ItemNames
 if TYPE_CHECKING:
     from .world import YellowTaxiWorld
 
-# Each Location instance must correctly report the "game" it belongs to.
-# To make this simple, it is common practice to subclass the basic Location class and override the "game" field.
 class YellowTaxiLocation(Location):
     game = "Yellow Taxi Goes Vroom"
 
@@ -50,8 +48,6 @@ def create_locations(world: YellowTaxiWorld) -> None:
                 locations = locations | reg["bunnies"]
                 if "Mosk's Rocket" in world.included_levels:
                     world.num_bunnies += len(reg["bunnies"])
-                else:
-                    world.num_filler += len(reg["bunnies"])
             elif "Mosk's Rocket" in world.included_levels: # Non-bunnysanity still needs to track bunnies for rocket
                 for bunny in reg["bunnies"]:
                     bunny_level : str = level
@@ -214,6 +210,8 @@ def create_faresanity_locations(world: Union[YellowTaxiWorld | None], level_name
                     world.faresanity_rules[region_name] = [fare_rule]
                 # TODO: Some Flushed Away rules are always false here with subarea rando. Refactor to remove these?
 
+            world.num_filler += 1
+
         fare_location_data = fare_location_data | fare_location
 
     return fare_location_data
@@ -253,7 +251,8 @@ def hat_is_important(world: YellowTaxiWorld, hat: str) -> bool:
     if hat == ItemNames.tosla_employee_hat: #and "Tosla's Offices" in world.included_levels: # Only found there. Redundant.
         return True
     if ((hat == ItemNames.alien_mosk_good_hat or hat == ItemNames.bunny_hat)
-            and "Ruined Observatory" in world.included_levels):
+            and "Ruined Observatory" in world.included_levels and world.options.loresanity):
+        world.has_mosk_door_hat = True
         return True
     return False
 
@@ -276,11 +275,10 @@ def get_hat_locations(world: Union[YellowTaxiWorld | None], region: Union[Region
             true_id = (hat_id % 1_00_00000) + 99_00_00000
             loc_name = f"Purchase {hat}"
             if world is not None and region is not None and world.options.randomize_hat_prices:
-                if world.options.keep_free_hats_free and data_loader.hat_prices[hat] == 0:
-                    continue
-                world.unique_hats.add(true_id)
-                if world.options.sort_randomized_prices_by_sphere:
-                    create_reach_hat_event(world, region, subarea, hat, true_id)
+                if not (world.options.keep_free_hats_free and data_loader.hat_prices[hat] == 0):
+                    world.unique_hats.add(true_id)
+                    if world.options.sort_randomized_prices_by_sphere:
+                        create_reach_hat_event(world, region, subarea, hat, true_id)
 
             # Hats purchasable in multiple locations (Handled in special locations)
             if hat == "Propeller Cap" or hat == "Top Hat":
@@ -409,8 +407,6 @@ def get_special_locations(world: Union[YellowTaxiWorld | None], region_name: str
                     if world is not None:
                         if "Mosk's Rocket" in world.included_levels:
                             world.num_bunnies += 1
-                        else:
-                            world.num_filler += 1
                 elif "Mosk's Rocket" in world.included_levels:  # Non-bunnysanity still needs to track bunnies
                     region = world.get_region(region_name)
                     region.add_event(f"Event: Morio's Lab - Bunny - Above Pizza Time Portal", f"Bunny (Morio's Lab)",
@@ -628,6 +624,21 @@ def get_special_locations(world: Union[YellowTaxiWorld | None], region_name: str
                     "Golden Propeller Blueprints",
                     location_type=YellowTaxiLocation, item_type=items.YellowTaxiItem
                 )
+        # Secret library is only ever added when loresanity is active, so always make these locations
+        case "The Green Place - Secret Library":
+            locations = {
+                "The Green Place - Mosk's Diary: Day 137" : 13_12_00001,
+            }
+        case "The Green Place - Secret Library First Bookcase":
+            locations = {
+                "The Green Place - Mosk's Diary: Day 138": 13_12_00002,
+            }
+        case "The Green Place - Secret Library High Ground":
+            locations = {
+                "The Green Place - Mosk's Diary: Day 175": 13_12_00003,
+                "The Green Place - Mosk's Diary: Day 312": 13_12_00004,
+                "The Green Place - Mosk's Diary: Day 742": 13_12_00005,
+            }
         case "Any Hat World":
             if world is None or world.options.hatsanity == world.options.hatsanity.option_hatsanity:
                 locations = {
@@ -730,32 +741,44 @@ def fix_location_deficit(world: YellowTaxiWorld):
 
     # Bunnysanity can give or take away from deficit, depending on settings
     if world.options.bunnysanity:
-        # Let's first establish how many bunnies are being made per-level
-        if world.options.bunnies_per_rocket_portal == -1 or world.options.bunnysanity_includes_extra_bunnies:
-            # Make the normal amount for the level
-            world.hub_bunny_items = world.hub_bunny_locations
-            world.level_bunny_items = 3
-        else:
-            # Make however many bunnies are needed per options
-            world.hub_bunny_items = min(world.hub_bunny_locations, world.options.bunnies_per_rocket_portal.value)
-            world.level_bunny_items = world.options.bunnies_per_rocket_portal.value
-            # The difference between locations and items for the hub can be taken from deficit
-            location_deficit -= world.hub_bunny_locations - world.hub_bunny_items
-            # If the bunnies per level is less than 3, we can remove the difference from the deficit
-            if world.level_bunny_items < 3:
-                for level in world.included_levels:
-                    if level not in ["Hub", "Mosk's Rocket", "Psycho Taxi"] and not level.endswith("!"):
+        if "Mosk's Rocket" in world.included_levels:
+            # Let's first establish how many bunnies are being made per-level
+            if world.options.bunnies_per_rocket_portal == -1 or world.options.bunnysanity_includes_extra_bunnies:
+                # Make the normal amount for the level
+                world.hub_bunny_items = world.hub_bunny_locations
+                world.level_bunny_items = 3
+            else:
+                # Make however many bunnies are needed per options
+                world.hub_bunny_items = min(world.hub_bunny_locations, world.options.bunnies_per_rocket_portal.value)
+                world.level_bunny_items = world.options.bunnies_per_rocket_portal.value
+                # The difference between locations and items for the hub can be taken from deficit
+                location_deficit -= world.hub_bunny_locations - world.hub_bunny_items
+            # Include all bunnies setting will add to deficit for every not-included level, assuming bunnies are made
+            if world.options.bunnysanity_includes_all_level_bunnies:
+                for level in data_loader.original_portal_level_order + data_loader.grannys_island_level_order:
+                    if level not in world.included_levels:
+                        location_deficit += world.level_bunny_items
+                    else:
                         location_deficit -= 3 - world.level_bunny_items
-
-        # Include all bunnies setting will add to deficit for every not-included level, assuming bunnies are made
-        if "Mosk's Rocket" in world.included_levels and world.options.bunnysanity_includes_all_level_bunnies:
+            else:
+                non_hub_bunny_levels : List[str] = (data_loader.original_portal_level_order +
+                                                    data_loader.grannys_island_level_order)
+                for level in world.included_levels:
+                    if level in non_hub_bunny_levels:
+                        location_deficit -= 3 - world.level_bunny_items
+        else:
+            location_deficit -= world.hub_bunny_locations
             for level in data_loader.original_portal_level_order + data_loader.grannys_island_level_order:
-                if level not in world.included_levels:
-                    location_deficit += world.level_bunny_items
+                if level in world.included_levels:
+                    location_deficit -= 3
 
     # Pizzasanity can remove from the deficit if less than 5 pizza slices are shuffled
     if world.options.pizzasanity and "Pizza Time" in world.included_levels:
         location_deficit -= (5 - world.options.pizzasanity_count.value)
+
+    # Loresanity can create up to 5 free locations, but sometimes 1 has to go towards a hat
+    if "Ruined Observatory" in world.included_levels and world.options.loresanity:
+        location_deficit -= 4
 
     # If there are not enough filler items to cover the deficit, we have to eat into gears
     if location_deficit > world.num_filler:

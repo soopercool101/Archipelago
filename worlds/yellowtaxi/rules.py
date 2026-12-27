@@ -361,9 +361,12 @@ class RuleFactory:
             return hat_rule
         if token == "MoskHat":
             hat_rule : Rule = Has(ItemNames.alien_mosk_good_hat) | Has(ItemNames.bunny_hat)
-            # For hatsanity, you need to be able to reach the wardrobe
-            # Non-hatsanity can always re-reach where you bought the hat initially
-            if self.world.options.hatsanity != self.world.options.hatsanity.option_disabled:
+            # For hatsanity, you need to be able to reach the wardrobe.
+            # Non-hatsanity can always re-reach where you bought the hat initially.
+            # The mosk hats appear in a different level, so may not exist, in which case they need to be items.
+            # In this case, guarantee access to wardrobe anyway
+            if (self.world.options.hatsanity != self.world.options.hatsanity.option_disabled or
+                    not self.world.has_mosk_door_hat):
                 return hat_rule & CanReachRegion("Morio's Wardrobe")
             return hat_rule
         # Portals. TODO: Allow variable portal costs beyond just final portal

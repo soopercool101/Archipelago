@@ -383,8 +383,12 @@ def create_item_with_correct_classification(world: YellowTaxiWorld, name: str) -
     elif (name == ItemNames.police_lights and
             ("Maurizio's City" in world.included_levels or "Maurizio's City" in world.goal_levels)):
         classification = ItemClassification.useful  # Makes cop cars not attack you
-    elif (name == ItemNames.alien_mosk_good_hat or name == ItemNames.bunny_hat) and "Ruined Observatory" in world.included_levels:
-        classification = ItemClassification.useful  # No actual items locked behind this, but make it useful
+    elif ((name == ItemNames.alien_mosk_good_hat or name == ItemNames.bunny_hat)
+          and "Ruined Observatory" in world.included_levels):
+        if world.using_ut or world.options.loresanity:
+            classification = ItemClassification.progression
+        else:
+            classification = ItemClassification.useful  # No actual items locked behind this, but make it useful
     elif name == ItemNames.tosla_employee_hat and "Tosla's Offices" in world.included_levels:
         classification = ItemClassification.progression # Allows access to employees-only room of Tosla Offices
     elif (name == ItemNames.inception_top_hat and "Morio's Mind" in world.included_levels and
@@ -452,6 +456,10 @@ def create_all_items(world: YellowTaxiWorld) -> None:
     if world.options.rocket_unlock_condition == world.options.rocket_unlock_condition.option_shuffle_rocket:
         itempool.append(world.create_item("Mosk's Rocket"))
 
+    if (world.options.psycho_taxi_unlock_condition ==
+            world.options.psycho_taxi_unlock_condition.option_shuffle_cartridge):
+        itempool.append(world.create_item("Psycho Taxi Cartridge"))
+
     if (world.options.dream_machine_unlock_condition ==
             world.options.dream_machine_unlock_condition.option_shuffle_dream_machine
             and not "Morio's Lab - Dream Machine" in world.excluded_regions):
@@ -509,10 +517,6 @@ def create_all_items(world: YellowTaxiWorld) -> None:
     if world.options.hat_world_membership:
         itempool.append(world.create_item("Hat World Membership"))
 
-    if (world.options.psycho_taxi_unlock_condition ==
-            world.options.psycho_taxi_unlock_condition.option_shuffle_cartridge):
-        itempool.append(world.create_item("Psycho Taxi Cartridge"))
-
     if world.options.locked_morios_wardrobe:
         itempool.append(world.create_item("Morio's Wardrobe"))
 
@@ -558,6 +562,16 @@ def create_all_items(world: YellowTaxiWorld) -> None:
             if world.options.hatsanity == world.options.hatsanity.option_hatsanity:
                 world.hat_location_count = len(world.included_hats)
 
+            # If loresanity is enabled, ensure a hat can access. This has no bearing on the extra hats
+            if (world.options.loresanity and "Ruined Observatory" in world.included_levels and
+                    ItemNames.alien_mosk_good_hat not in world.included_hats and
+                    ItemNames.bunny_hat not in world.included_hats):
+                possible_hats: list[str] = [ItemNames.alien_mosk_good_hat, ItemNames.bunny_hat]
+                world.random.shuffle(possible_hats)
+                itempool.append(world.create_item(possible_hats[0]))
+                world.included_hats.add(possible_hats[0])
+                needed_number_of_filler_items -= 1
+
             # If there are more hat locations than hat items, add "bonus" hats that do not have in-game locations
             extra_hats : int = min(world.hat_location_count - len(world.included_hats), needed_number_of_filler_items)
 
@@ -572,12 +586,16 @@ def create_all_items(world: YellowTaxiWorld) -> None:
                     needed_number_of_filler_items -= 1
                 world.included_hats.add(ItemNames.tv_hat) # TV Hat is always available when funny faces is enabled. Handled specially.
 
-            # Next, add "Alien Mosk (Good)" hat, which has a minor in-game use (allows access to a ruined observatory area, no checks in it though)
-            if extra_hats > 0 and "Ruined Observatory" in world.included_levels and ItemNames.alien_mosk_good_hat not in world.included_hats:
-                itempool.append(world.create_item(ItemNames.alien_mosk_good_hat))
-                extra_hats -= 1
+            # Next, add a hat to enter the secret library if not already done
+            if (extra_hats > 0 and "Ruined Observatory" in world.included_levels and
+                    ItemNames.alien_mosk_good_hat not in world.included_hats and
+                    ItemNames.bunny_hat not in world.included_hats):
+                possible_hats: list[str] = [ItemNames.alien_mosk_good_hat, ItemNames.bunny_hat]
+                world.random.shuffle(possible_hats)
+                itempool.append(world.create_item(possible_hats[0]))
+                world.included_hats.add(possible_hats[0])
                 needed_number_of_filler_items -= 1
-                world.included_hats.add(ItemNames.alien_mosk_good_hat)
+                extra_hats -= 1
 
             # Now add random hats as needed
             if extra_hats > 0:
@@ -593,9 +611,14 @@ def create_all_items(world: YellowTaxiWorld) -> None:
                     extra_hats -= 1
                     needed_number_of_filler_items -= 1
                     # No need to add to included hats, last place they're needed
+        elif world.options.loresanity and "Ruined Observatory" in world.included_levels and not world.has_mosk_door_hat:
+            possible_hats : list[str] = [ItemNames.alien_mosk_good_hat, ItemNames.bunny_hat]
+            world.random.shuffle(possible_hats)
+            itempool.append(world.create_item(possible_hats[0]))
+            needed_number_of_filler_items -= 1
 
         # Add traps
-        if world.options.trap_fill_percent > 0:
+        if world.options.trap_fill_percent > 0 and needed_number_of_filler_items > 0:
             any_traps_enabled : bool = False
             for trap in world.options.trap_distribution.value:
                 if world.options.trap_distribution.value[trap] > 0:

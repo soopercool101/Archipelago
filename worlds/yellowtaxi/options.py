@@ -591,6 +591,12 @@ class PizzasanityCount(Range):
     range_end = 5
     default = 5
 
+class Loresanity(Toggle):
+    """
+    Adds Mosk's Diaries in Ruined Observatory as locations.
+    """
+    display_name = "Loresanity"
+
 class BombeachFareLocationCount(Range):
     """
     How many non-gear fares in Bombeach will be AP locations?
@@ -1408,6 +1414,7 @@ class YellowTaxiOptions(PerGameCommonOptions):
     cheesesanity: Cheesesanity
     pizzasanity: Pizzasanity
     pizzasanity_count: PizzasanityCount
+    loresanity: Loresanity
     bombeach_fare_location_count: BombeachFareLocationCount
     pizza_time_fare_location_count: PizzaTimeFareLocationCount
     fecal_matters_fare_location_count: FecalMattersFareLocationCount
@@ -1478,6 +1485,7 @@ option_groups = [
             Cheesesanity,
             Pizzasanity,
             PizzasanityCount,
+            Loresanity,
             BombeachFareLocationCount,
             PizzaTimeFareLocationCount,
             FecalMattersFareLocationCount,

@@ -167,6 +167,7 @@ class YellowTaxiWorld(World):
         self.has_orange_switch_access : bool = False
         self.has_password_access : bool = False
         self.has_rocket_access : bool = False
+        self.has_mosk_door_hat : bool = False
         # Pizza Wheels or Golden Spring can give spike traversal
         self.has_spike_traversal : bool = False
         # Hat prices
@@ -196,6 +197,8 @@ class YellowTaxiWorld(World):
             build_version : int = 0
             # Get the passed through slot data from the real generation
             slot_data: dict[str, Any] = re_gen_passthrough[self.game]
+            # Always enable loresanity to make its locations
+            self.options.loresanity.value = True
             # Set all your options here instead of getting them from the yaml
             for key, value in slot_data.items():
                 if key == "level_order":
@@ -255,7 +258,7 @@ class YellowTaxiWorld(World):
         if not self.using_ut:
             while not level_shuffler.level_order_valid(self.options, self.level_order):
                 self.level_order = level_shuffler.get_level_order(self.options, self.random, self.goal_levels[0])
-            #self.log_level_order()
+            self.log_level_order()
 
         self.included_levels = ["Hub"]
         self.special_levels = [""]
@@ -390,7 +393,7 @@ class YellowTaxiWorld(World):
             self.excluded_regions += [
                 "Conveyor Belts - Platform Above Starting Area"
             ]
-        if True: # TODO: Loresanity
+        if not self.options.loresanity:
             self.excluded_regions += [
                 "The Green Place - Secret Library",
                 "The Green Place - Secret Library First Bookcase",
@@ -636,6 +639,7 @@ class YellowTaxiWorld(World):
             "randomize_skyboxes",
             # Only used by UT
             "expert_level",
+            "bunnysanity_includes_all_level_bunnies", # I need this to determine the rule for the secret library
             "include_out_of_bounds",
             toggles_as_bools=True
         )
